@@ -1,4 +1,7 @@
+"use client";
+
 import { formatStarCount, getGitHubStars, isGitHubRepoRootHref } from "@/lib/github-stars";
+import { pick, useLang } from "@/lib/i18n/language-context";
 import type { GitHubStarsMap } from "@/lib/github-stars";
 import type { BlogResourceKind, BlogResourceLink } from "@/types/lab";
 
@@ -67,14 +70,17 @@ function ResourceIcon({ kind }: { kind: BlogResourceKind }) {
 }
 
 export default function BlogResourceLinks({ links, githubStars = {} }: BlogResourceLinksProps) {
+  const { lang } = useLang();
+
   if (links.length === 0) {
     return null;
   }
 
   return (
-    <nav className="blog-resource-bar" aria-label="Paper resources and links">
+    <nav className="blog-resource-bar" aria-label={pick(lang, "Paper resources and links", "论文资源与相关链接")}>
       {links.map((link) => {
         const external = isExternal(link.href);
+        const label = pick(lang, link.label, link.labelZh);
         const stars = isGitHubRepoRootHref(link.href)
           ? getGitHubStars(link.href, githubStars)
           : undefined;
@@ -89,9 +95,9 @@ export default function BlogResourceLinks({ links, githubStars = {} }: BlogResou
             <span className="blog-resource-link__icon" aria-hidden="true">
               <ResourceIcon kind={link.kind} />
             </span>
-            <span className="blog-resource-link__label">{link.label}</span>
+            <span className="blog-resource-link__label">{label}</span>
             {stars != null ? (
-              <span className="blog-resource-link__stars" aria-label={`${stars} stars`}>
+              <span className="blog-resource-link__stars" aria-label={pick(lang, `${stars} stars`, `${stars} 星标`)}>
                 <span className="blog-resource-link__star-icon" aria-hidden="true">
                   ★
                 </span>

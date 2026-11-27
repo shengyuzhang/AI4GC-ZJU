@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { pick, useLang } from "@/lib/i18n/language-context";
 
 type CopyBibtexButtonProps = {
   bibtex: string;
 };
 
 export default function CopyBibtexButton({ bibtex }: CopyBibtexButtonProps) {
+  const { lang } = useLang();
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -24,7 +26,7 @@ export default function CopyBibtexButton({ bibtex }: CopyBibtexButtonProps) {
       type="button"
       className="copy-bibtex"
       onClick={handleCopy}
-      aria-label="Copy BibTeX citation"
+      aria-label={pick(lang, "Copy BibTeX citation", "复制 BibTeX 引用")}
       data-copied={copied ? "true" : undefined}
     >
       <span className="copy-bibtex__icon" aria-hidden="true">
@@ -39,7 +41,7 @@ export default function CopyBibtexButton({ bibtex }: CopyBibtexButtonProps) {
           </svg>
         )}
       </span>
-      {copied ? "Copied" : "BibTeX"}
+      {copied ? pick(lang, "Copied", "已复制") : "BibTeX"}
     </button>
   );
 }

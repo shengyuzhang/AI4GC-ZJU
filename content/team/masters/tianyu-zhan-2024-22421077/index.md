@@ -15,7 +15,7 @@ email: yuzt@zju.edu.cn
 profile: true
 links:
   - label: Google Scholar
-    href: 'https://scholar.google.com/citations?user=5cwy_RIAAAAJ&hl=zh-CN'
+    href: 'https://scholar.google.com/citations?user=5cwy_RIAAAAJ'
     kind: social
 ---
 

@@ -3,7 +3,7 @@ import { getSiteConfig } from "@/lib/content";
 import { listMemberProfileSlugs, loadMemberProfile } from "@/lib/content/load-team";
 import { getSiteHost } from "@/lib/site/site-url";
 import { getLogoDataUri } from "@/lib/site/og-logo";
-import { OG_CONTENT_TYPE, OG_SIZE, renderOgCard, truncate } from "@/lib/site/og-card";
+import { OG_CONTENT_TYPE, OG_SIZE, ogSafeAscii, renderOgCard, truncate } from "@/lib/site/og-card";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
@@ -34,13 +34,13 @@ export default async function Image({ params }: ImageProps) {
   }
 
   const { member } = profile;
-  const subtitle = member.degree || (member.tags ?? []).slice(0, 3).join(" · ");
+  const rawSubtitle = member.degree || (member.tags ?? []).slice(0, 3).join(" · ");
 
   return new ImageResponse(
     renderOgCard({
       kicker: "AI4GC Lab · Team",
-      title: truncate(member.name, 60),
-      subtitle,
+      title: truncate(ogSafeAscii(member.name) || member.id, 60),
+      subtitle: truncate(ogSafeAscii(rawSubtitle), 110),
       domain: getSiteHost(),
       logoSrc: getLogoDataUri(),
     }),

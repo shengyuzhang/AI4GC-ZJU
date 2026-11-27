@@ -54,6 +54,7 @@ export type BlogResourceLink = {
   kind: BlogResourceKind;
   href: string;
   label: string;
+  labelZh?: string;
 };
 
 export type BlogPost = {
@@ -77,7 +78,9 @@ export type HomeHeroFeaturedNews = {
 
 export type HomeHeroChannel = {
   label: string;
+  labelZh?: string;
   desc: string;
+  descZh?: string;
   kind: "link" | "qr";
   href?: string;
   qrImage?: string;
@@ -93,6 +96,7 @@ export type PublicationItem = {
   correspondingAuthors: string[];
   venue: string;
   honor?: string;
+  selected?: boolean;
   href?: string;
   /** Internal link to a related blog post (e.g. /blog/{slug}) when the BibTeX entry has a `blog` field. */
   blogHref?: string;
@@ -106,11 +110,17 @@ export type PublicationItem = {
 export type TeamMember = {
   id: string;
   name: string;
+  nameZh?: string;
   photo: string | null;
   heroBackground?: string | null;
   degree?: string;
+  degreeZh?: string;
   bio: string;
+  bioZh?: string;
   startDate?: string;
+  endDate?: string;
+  placement?: string;
+  placementZh?: string;
   order?: number;
   profile?: string;
   /** Keep this profile out of search engines (per-page noindex + excluded from sitemap). */
@@ -129,6 +139,7 @@ export type TeamContent = {
   interns: TeamMember[];
   alumni: TeamMember[];
   openings: string | null;
+  openingsZh?: string | null;
   openingsForm: LinkItem | null;
   sponsors: string | null;
 };
@@ -195,6 +206,7 @@ export type HomeProseModule = HomeModuleBase & {
 export type HomeProject = {
   id: string;
   name: string;
+  order?: number;
   desc?: string;
   descZh?: string;
   period?: string;
@@ -255,6 +267,7 @@ export type HomeContent = {
 
 export type PageHero = {
   title: string;
+  titleZh?: string;
   kicker?: string;
 };
 
@@ -269,6 +282,13 @@ export type SitePages = {
 
 export type SiteFooter = {
   credit: string;
+  creditZh?: string;
+  affiliation?: string;
+  affiliationZh?: string;
+  address?: string;
+  addressZh?: string;
+  email?: string;
+  copyrightYear?: string;
   externalLinks: LinkItem[];
 };
 
@@ -280,10 +300,12 @@ export type SiteConfig = {
   url: string;
   indexable: boolean;
   logo: string;
+  logoMark?: string;
   schoolLogo?: string;
   schoolName: string;
   schoolHref: string;
   favicon: string;
+  appleTouchIcon?: string;
   scholarUrl: string;
   dblpUrl: string;
   dblpPid: string;
@@ -295,6 +317,7 @@ export type SiteConfig = {
   pages: SitePages;
   team: {
     openings: string | null;
+    openingsZh?: string | null;
     openingsForm?: LinkItem | null;
     sponsors: string | null;
   };
@@ -309,6 +332,7 @@ export type MemberProfile = {
   slug: string;
   body: string;
   segments: import("@/lib/content/resolve-profile-papers").ProfileBodySegment[];
+  segmentsZh?: import("@/lib/content/resolve-profile-papers").ProfileBodySegment[];
   member: TeamMember;
   group: import("@/lib/content/team-assets").TeamContentGroup;
 };

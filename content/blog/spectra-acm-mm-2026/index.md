@@ -2,6 +2,8 @@
 title: 'SPECTRA: On-Device Cognitive Perturbation and Trajectory Analysis for Autonomous Edge-Cloud GUI Grounding'
 date: Jul 2026
 authorId: zhan-qu-2024-12451009
+cover: framework.png
+coverAlt: SPECTRA active cognitive perturbation framework
 links:
   - kind: paper
     href: https://doi.org/10.1145/3767308.3836048

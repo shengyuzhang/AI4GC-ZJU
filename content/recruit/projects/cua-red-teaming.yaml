@@ -7,7 +7,7 @@ summaryZh: >-
   构建自动化红队测试流程，挖掘计算机使用智能体（CUA）会如何被恶意网页、弹窗和文档诱导，并将结果整理成公开基准。
 mentors:
   - name: XXX
-status: open
+status: draft
 postedAt: Sep 2026
 tags: [Agent Safety, Benchmark]
 tagsZh: [智能体安全, 基准测试]

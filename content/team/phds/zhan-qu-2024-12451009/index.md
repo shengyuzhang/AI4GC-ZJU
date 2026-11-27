@@ -12,7 +12,7 @@ tags:
 email: quzhan@zju.edu.cn
 profile: true
 links:
-  - label: Github
+  - label: GitHub
     href: 'https://github.com/quzhan51496'
   - label: Google Scholar
     href: 'https://scholar.google.com/citations?user=fKPX0fEAAAAJ'

@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import BlogAuthorMeta from "@/components/blog/BlogAuthorMeta";
+import {
+  BlogPostFooter,
+  BlogPostHeroKicker,
+} from "@/components/blog/BlogPostChrome";
 import BlogPostBody from "@/components/blog/BlogPostBody";
 import HeroBanner from "@/components/HeroBanner";
 import ContentSection from "@/components/layout/ContentSection";
 import { getSiteConfig } from "@/lib/content";
+import { newsDateTimeAttr } from "@/lib/content/date";
 import { listBlogPostSlugs, loadBlogPost } from "@/lib/content/load-blog";
 import { getRelatedPaperForBlog } from "@/lib/content/load-publications";
 import { parsePublicationVenue } from "@/lib/publications-utils";
 import { fetchGitHubStarsMap } from "@/lib/github-stars";
+import { getSiteUrl } from "@/lib/site/site-url";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -62,22 +66,48 @@ export default async function BlogPostPage({ params }: PageProps) {
   const relatedPaperVenue = relatedPaper
     ? parsePublicationVenue(relatedPaper.venue)
     : null;
-  const heroKicker = post.author || post.authors.length > 0 ? (
-    <span className="blog-post-hero__kicker">
-      <span>{post.date}</span>
-      <span aria-hidden> · </span>
-      <BlogAuthorMeta
-        authors={post.authors}
-        authorLabel={post.author}
-        linkAuthors
-      />
-    </span>
-  ) : (
-    post.date
+  const heroKicker = (
+    <BlogPostHeroKicker
+      date={post.date}
+      authorLabel={post.author}
+      authors={post.authors}
+    />
   );
+
+  const siteUrl = getSiteUrl();
+  const postUrl = `${siteUrl}/blog/${post.id}`;
+  const publishedIso = newsDateTimeAttr(post.date);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.desc,
+    url: postUrl,
+    ...(publishedIso ? { datePublished: publishedIso } : {}),
+    ...(post.cover ? { image: `${siteUrl}${post.cover}` } : {}),
+    author:
+      post.authors.length > 0
+        ? post.authors.map((a) => ({
+            "@type": "Person",
+            name: a.name,
+            ...(a.profileHref ? { url: `${siteUrl}${a.profileHref}` } : {}),
+          }))
+        : post.author
+          ? { "@type": "Person", name: post.author }
+          : { "@type": "Organization", name: site.name },
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: siteUrl,
+    },
+  };
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HeroBanner
         title={post.title}
         kicker={heroKicker || site.name}
@@ -89,32 +119,18 @@ export default async function BlogPostPage({ params }: PageProps) {
         <article className="blog-post-page">
           <BlogPostBody content={post.body} links={post.links} githubStars={githubStars} />
 
-          {relatedPaper ? (
-            <aside className="blog-related-paper">
-              <h2 className="blog-related-paper__heading">Related paper</h2>
-              <a
-                className="blog-related-paper__card"
-                href={relatedPaper.href ?? "/publications"}
-                target={relatedPaper.href ? "_blank" : undefined}
-                rel={relatedPaper.href ? "noopener noreferrer" : undefined}
-              >
-                <span className="blog-related-paper__title">{relatedPaper.title}</span>
-                {relatedPaperVenue?.conference || relatedPaperVenue?.year ? (
-                  <span className="blog-related-paper__venue">
-                    {[relatedPaperVenue.conference, relatedPaperVenue.year]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                ) : null}
-              </a>
-            </aside>
-          ) : null}
-
-          <footer className="blog-post-page__footer">
-            <Link href="/blog" className="site-link site-link--back">
-              ← Back to blog
-            </Link>
-          </footer>
+          <BlogPostFooter
+            relatedPaper={
+              relatedPaper
+                ? {
+                    title: relatedPaper.title,
+                    href: relatedPaper.href,
+                    conference: relatedPaperVenue?.conference,
+                    year: relatedPaperVenue?.year,
+                  }
+                : null
+            }
+          />
         </article>
       </ContentSection>
     </main>

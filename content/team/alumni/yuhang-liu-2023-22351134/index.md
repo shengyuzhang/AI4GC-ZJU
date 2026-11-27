@@ -1,12 +1,16 @@
 ---
 startDate: 2023
+endDate: 2026
+degree: M.S.
+degreeZh: 硕士毕业生
 name: "Yuhang Liu"
 photo: photo.jpg
 bio: >-
   Graduated Master student from AI4GC Lab, Zhejiang University. His research
   focuses on multimodal GUI agents, general-purpose agents, and agentic RL.
+placement: Ph.D. Student, PolyU
+placementZh: 香港理工大学 博士在读
 tags:
-  - Now @ PolyU PhD Program
   - Multimodal GUI Agents
   - General Agents
   - Agentic RL
@@ -30,7 +34,7 @@ Hi! I am **Yuhang Liu**, a graduated Master student from AI4GC Lab at Zhejiang U
 
 My research interests include **multimodal GUI agents**, **general-purpose agent construction**, and **agentic RL**. I am especially interested in building agents that can reason, learn from interaction, operate software, and complete complex tasks across environments.
 
-I am currently an incoming Ph.D. student in the Department of Computing at The Hong Kong Polytechnic University.
+I am currently a Ph.D. student in the Department of Computing at The Hong Kong Polytechnic University.
 
 ## During AI4GC
 
@@ -52,4 +56,4 @@ My later work on **InfiGUI-G1** focused on GUI grounding, especially the semanti
 
 ## Now
 
-**Now:** Incoming Ph.D. student in the Department of Computing at The Hong Kong Polytechnic University.
+**Now:** Ph.D. student in the Department of Computing at The Hong Kong Polytechnic University.

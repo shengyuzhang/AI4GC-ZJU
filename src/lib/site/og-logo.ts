@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { CONTENT_DIR } from "@/lib/content/paths";
 
-const LOGO_RELATIVE = "ai4gclab/AI4GC.png";
+const LOGO_RELATIVE = "ai4gclab/ai4gc-lockup-qiushi.png";
 
 /**
  * Reads the lab logo from disk and returns it as a base64 data URI for embedding

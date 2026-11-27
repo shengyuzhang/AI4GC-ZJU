@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import BlogAuthorMeta from "@/components/blog/BlogAuthorMeta";
 import Tag from "@/components/site/Tag";
-import { newsDateTimeAttr } from "@/lib/content/date";
+import { formatDisplayDate, newsDateTimeAttr } from "@/lib/content/date";
+import { useLang } from "@/lib/i18n/language-context";
 import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/types/lab";
 
@@ -13,6 +16,7 @@ type BlogListItemProps = {
 };
 
 export default function BlogListItem({ post }: BlogListItemProps) {
+  const { lang } = useLang();
   const href = `/blog/${post.id}`;
   const hasAuthors = post.authors.length > 0 || Boolean(post.author);
 
@@ -23,18 +27,18 @@ export default function BlogListItem({ post }: BlogListItemProps) {
           <Link href={href} className="blog-card__media" aria-label={post.title} tabIndex={-1}>
             <Image
               src={post.cover}
-              alt=""
+              alt={post.coverAlt ?? ""}
               fill
               className="blog-card__cover"
               sizes={blogThumbSizes}
-              aria-hidden
+              aria-hidden={!post.coverAlt}
             />
           </Link>
         ) : null}
 
         <div className="blog-card__body">
           <p className="blog-card__meta">
-            <time dateTime={newsDateTimeAttr(post.date)}>{post.date}</time>
+            <time dateTime={newsDateTimeAttr(post.date)}>{formatDisplayDate(post.date, lang)}</time>
             {hasAuthors ? (
               <>
                 <span aria-hidden> · </span>

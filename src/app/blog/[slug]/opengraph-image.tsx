@@ -3,7 +3,7 @@ import { getSiteConfig } from "@/lib/content";
 import { listBlogPostSlugs, loadBlogPost } from "@/lib/content/load-blog";
 import { getSiteHost } from "@/lib/site/site-url";
 import { getLogoDataUri } from "@/lib/site/og-logo";
-import { OG_CONTENT_TYPE, OG_SIZE, renderOgCard, truncate } from "@/lib/site/og-card";
+import { OG_CONTENT_TYPE, OG_SIZE, ogSafeAscii, renderOgCard, truncate } from "@/lib/site/og-card";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
@@ -20,10 +20,10 @@ export default async function Image({ params }: ImageProps) {
   const post = loadBlogPost(slug);
   const site = getSiteConfig();
 
-  const title = post ? truncate(post.title, 90) : site.name;
+  const title = post ? truncate(ogSafeAscii(post.title) || site.name, 90) : site.name;
   const subtitle = post
-    ? [post.author, post.date].filter(Boolean).join(" · ")
-    : site.tagline;
+    ? ogSafeAscii([post.author, post.date].filter(Boolean).join(" · "))
+    : ogSafeAscii(site.tagline);
 
   return new ImageResponse(
     renderOgCard({

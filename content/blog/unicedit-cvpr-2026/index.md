@@ -2,6 +2,8 @@
 title: 'UnicEdit-10M: A Dataset and Benchmark Breaking the Scale-Quality Barrier via Unified Verification for Reasoning-Enriched Edits'
 date: Jun 2026
 authorId: keming-ye-2024-22451297
+cover: teaser.png
+coverAlt: UnicEdit-10M dataset and benchmark overview
 desc: >-
   We present UnicEdit-10M, a 10M-scale dataset of high-quality editing triplets, UnicBench, a comprehensive benchmark that goes beyond basic edits to assess spatial and knowledge-driven reasoning, and Qwen-Verify, a 7B dual-task expert model for scalable data quality control.
 links:

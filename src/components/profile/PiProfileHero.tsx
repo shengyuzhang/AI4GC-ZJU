@@ -1,15 +1,20 @@
+"use client";
+
 import type { CSSProperties } from "react";
 import LinkChip from "@/components/site/LinkChip";
 import MemberAvatar from "@/components/site/MemberAvatar";
 import MemberEmail from "@/components/site/MemberEmail";
 import Tag from "@/components/site/Tag";
+import { pick, useLang } from "@/lib/i18n/language-context";
 import { cn } from "@/lib/utils";
 import type { LinkItem } from "@/types/lab";
 
 type PiProfileHeroProps = {
   name: string;
+  nameZh?: string;
   photo: string | null;
   degree?: string;
+  degreeZh?: string;
   backgroundImage?: string | null;
   tags?: string[];
   links?: LinkItem[];
@@ -18,13 +23,18 @@ type PiProfileHeroProps = {
 
 export default function PiProfileHero({
   name,
+  nameZh,
   photo,
   degree,
+  degreeZh,
   backgroundImage,
   tags = [],
   links = [],
   email,
 }: PiProfileHeroProps) {
+  const { lang } = useLang();
+  const displayName = pick(lang, name, nameZh);
+  const displayDegree = pick(lang, degree, degreeZh);
   const hasBackground = Boolean(backgroundImage?.trim());
   const style: CSSProperties | undefined = hasBackground
     ? ({ "--pi-hero-bg-image": `url("${backgroundImage!.trim()}")` } as CSSProperties)
@@ -34,19 +44,19 @@ export default function PiProfileHero({
     <section
       className={cn("pi-profile-hero", hasBackground && "pi-profile-hero--photo")}
       style={style}
-      aria-label={`${name} profile`}
+      aria-label={`${displayName} profile`}
     >
       <div className="pi-profile-hero__inner">
         <MemberAvatar
           src={photo}
-          name={name}
+          name={displayName}
           size="xl"
           className="pi-profile-hero__avatar"
         />
 
-        <h1 className="pi-profile-hero__title">{name}</h1>
+        <h1 className="pi-profile-hero__title">{displayName}</h1>
 
-        {degree ? <p className="pi-profile-hero__degree">{degree}</p> : null}
+        {displayDegree ? <p className="pi-profile-hero__degree">{displayDegree}</p> : null}
 
         {tags.length > 0 ? (
           <div className="site-tag-list pi-profile-hero__tags">

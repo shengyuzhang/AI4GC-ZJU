@@ -1,4 +1,4 @@
-date: April 2026
+date: Apr 2026
 title: ThinkRec accepted to WWW 2026
 titleZh: ThinkRec 被 WWW 2026 接收
 type: Paper
@@ -13,8 +13,10 @@ image: /blog-assets/thinkrec-www-2026/thinkrec.webp
 imageAlt: Overview of the proposed ThinkRec.
 links:
   - label: Blog
+    labelZh: 博客
     href: /blog/thinkrec-www-2026
   - label: Paper
+    labelZh: 论文
     href: https://arxiv.org/abs/2505.15091
     external: true
   - label: GitHub

@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
 import LinkChip from "@/components/site/LinkChip";
-import { newsDateTimeAttr } from "@/lib/content/date";
+import { formatDisplayDate, newsDateTimeAttr } from "@/lib/content/date";
 import { getNewsLinks } from "@/lib/content/news-links";
+import { useLang } from "@/lib/i18n/language-context";
 import { cn } from "@/lib/utils";
 import type { GitHubStarsMap } from "@/lib/github-stars";
 import type { NewsItem } from "@/types/lab";
@@ -26,7 +30,9 @@ export default function NewsListItem({
   compact = false,
   githubStars,
 }: NewsListItemProps) {
-  const titleLink = showTitleLink && item.href;
+  const { lang } = useLang();
+  const titleHref = showTitleLink && item.href ? item.href : undefined;
+  const isExternalTitle = titleHref ? /^https?:\/\//i.test(titleHref) : false;
   const hasTitle = Boolean(item.title);
   const links = getNewsLinks(item);
   const imageSrc = resolveNewsImage(item.image);
@@ -37,6 +43,18 @@ export default function NewsListItem({
       ? item.type.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
       : undefined);
 
+  const badgeEl = item.type ? (
+    <span
+      className={cn(
+        "site-news-item__badge",
+        !imageSrc && "site-news-item__badge--inline",
+        typeSlug && `site-news-item__badge--${typeSlug}`,
+      )}
+    >
+      {item.type}
+    </span>
+  ) : null;
+
   return (
     <article
       className={cn(
@@ -46,7 +64,7 @@ export default function NewsListItem({
       )}
     >
       <time className="site-news-item__date" dateTime={newsDateTimeAttr(item.date)}>
-        {item.date}
+        {formatDisplayDate(item.date, lang)}
       </time>
       <div className="site-news-item__main">
         {imageSrc ? (
@@ -58,24 +76,29 @@ export default function NewsListItem({
               className="site-news-item__cover"
               sizes={newsThumbSizes}
             />
-            {item.type ? (
-              <span className={cn("site-news-item__badge", typeSlug && `site-news-item__badge--${typeSlug}`)}>
-                {item.type}
-              </span>
-            ) : null}
+            {badgeEl}
           </div>
         ) : null}
         <div className="site-news-item__body">
+          {!imageSrc && badgeEl ? (
+            <div className="site-news-item__badge-row">{badgeEl}</div>
+          ) : null}
           {hasTitle ? (
-            titleLink ? (
-              <a
-                href={item.href}
-                className="site-news-item__title site-link site-link--title"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {item.title}
-              </a>
+            titleHref ? (
+              isExternalTitle ? (
+                <a
+                  href={titleHref}
+                  className="site-news-item__title site-link site-link--title"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.title}
+                </a>
+              ) : (
+                <Link href={titleHref} className="site-news-item__title site-link site-link--title">
+                  {item.title}
+                </Link>
+              )
             ) : (
               <h3 className="site-news-item__title">{item.title}</h3>
             )

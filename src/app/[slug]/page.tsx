@@ -75,7 +75,10 @@ export default async function MemberProfilePage({ params }: PageProps) {
   const site = getSiteConfig();
   const heroLinks = filterHeroMemberLinks(profile.member.links);
   const pathLabel = `content/team/${profile.group}/${profile.slug}/`;
-  const profilePublications = collectProfilePublications(profile.segments);
+  const profilePublications = collectProfilePublications([
+    ...profile.segments,
+    ...(profile.segmentsZh ?? []),
+  ]);
   const githubStars = await fetchGitHubStarsMap(
     collectGitHubHrefsFromPublications(profilePublications),
   );
@@ -85,6 +88,14 @@ export default async function MemberProfilePage({ params }: PageProps) {
     profile.member.links,
     pathLabel,
   );
+  const segmentsZh = profile.segmentsZh
+    ? resolveProfileSegmentsWithBlog(
+        profile.member.id,
+        profile.segmentsZh,
+        profile.member.links,
+        pathLabel,
+      )
+    : undefined;
 
   const sameAs = profile.member.links
     .map((link) => link.href)
@@ -111,7 +122,7 @@ export default async function MemberProfilePage({ params }: PageProps) {
     <>
       <JsonLd data={personJsonLd} />
       <ProfilePageContent
-        profile={{ ...profile, segments }}
+        profile={{ ...profile, segments, segmentsZh }}
         siteName={site.name}
         heroLinks={heroLinks}
         githubStars={githubStars}

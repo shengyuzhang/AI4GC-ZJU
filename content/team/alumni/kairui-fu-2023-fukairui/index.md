@@ -1,5 +1,8 @@
 ---
 startDate: 2023
+endDate: 2026
+degree: M.S.
+degreeZh: 硕士毕业生
 name: "Kairui Fu"
 photo: photo.jpg
 bio: >-
@@ -15,7 +18,7 @@ links:
     href: https://fukairui.github.io/
     kind: website
   - label: Google Scholar
-    href: https://scholar.google.com/citations?user=KjyK1WgAAAAJ&hl=zh-CN
+    href: https://scholar.google.com/citations?user=KjyK1WgAAAAJ
     kind: social
 ---
 

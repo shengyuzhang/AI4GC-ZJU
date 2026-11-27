@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import MemberAvatar from "@/components/site/MemberAvatar";
 import MemberEmail from "@/components/site/MemberEmail";
@@ -5,24 +7,33 @@ import MemberLinks from "@/components/site/MemberLinks";
 import Tag from "@/components/site/Tag";
 import { filterTeamCardMemberLinks } from "@/lib/content/member-blog-channels";
 import { formatMemberStartMeta } from "@/lib/content/slug";
+import { pick, useLang } from "@/lib/i18n/language-context";
 import type { TeamMember } from "@/types/lab";
 
 type TeamMemberCardProps = {
   member: TeamMember;
   startDateLabel?: string;
+  startDateLabelZh?: string;
   featured?: boolean;
   compact?: boolean;
 };
 
-function memberMetaLine(member: TeamMember, startDateLabel?: string): string | null {
+function memberMetaLine(
+  member: TeamMember,
+  lang: "en" | "zh",
+  startDateLabel?: string,
+  startDateLabelZh?: string,
+): string | null {
   const parts: string[] = [];
+  const degree = pick(lang, member.degree, member.degreeZh);
+  const effectiveLabel = pick(lang, startDateLabel, startDateLabelZh);
 
-  if (member.degree) {
-    parts.push(member.degree);
+  if (degree) {
+    parts.push(degree);
   }
 
   if (member.startDate) {
-    parts.push(formatMemberStartMeta(member.startDate, startDateLabel));
+    parts.push(formatMemberStartMeta(member.startDate, effectiveLabel, member.endDate));
   }
 
   return parts.length > 0 ? parts.join(" · ") : null;
@@ -43,17 +54,19 @@ function MemberTags({ tags }: { tags: string[] }) {
 }
 
 function MemberCardHeader({
-  member,
+  displayName,
+  email,
   metaLine,
   profileHref,
 }: {
-  member: TeamMember;
+  displayName: string;
+  email?: string;
   metaLine: string | null;
   profileHref: string | null;
 }) {
   const titleBlock = (
     <>
-      <h3 className="member-card__name">{member.name}</h3>
+      <h3 className="member-card__name">{displayName}</h3>
       {metaLine ? <p className="member-card__meta">{metaLine}</p> : null}
     </>
   );
@@ -67,8 +80,8 @@ function MemberCardHeader({
       ) : (
         titleBlock
       )}
-      {member.email ? (
-        <MemberEmail email={member.email} className="member-card__header-email" />
+      {email ? (
+        <MemberEmail email={email} className="member-card__header-email" />
       ) : null}
     </header>
   );
@@ -77,11 +90,16 @@ function MemberCardHeader({
 export default function TeamMemberCard({
   member,
   startDateLabel,
+  startDateLabelZh,
   featured = false,
   compact = false,
 }: TeamMemberCardProps) {
+  const { lang } = useLang();
+  const displayName = pick(lang, member.name, member.nameZh);
+  const displayBio = pick(lang, member.bio, member.bioZh);
+  const displayPlacement = pick(lang, member.placement, member.placementZh);
   const avatarSize = featured ? "lg" : compact ? "sm" : "md";
-  const metaLine = memberMetaLine(member, startDateLabel);
+  const metaLine = memberMetaLine(member, lang, startDateLabel, startDateLabelZh);
   const profileHref = member.profile ? `/${member.profile}` : null;
   const cardLinks = filterTeamCardMemberLinks(member.links);
   const classNames = [
@@ -94,12 +112,18 @@ export default function TeamMemberCard({
     .join(" ");
 
   const avatar = (
-    <MemberAvatar src={member.photo} name={member.name} size={avatarSize} />
+    <MemberAvatar src={member.photo} name={displayName} size={avatarSize} />
   );
 
   const detailsBlock = (
     <>
-      <p className="member-card__bio">{member.bio}</p>
+      <p className="member-card__bio">{displayBio}</p>
+      {displayPlacement ? (
+        <p className="member-card__placement">
+          {pick(lang, "Now: ", "去向：")}
+          {displayPlacement}
+        </p>
+      ) : null}
       {member.tags && member.tags.length > 0 ? <MemberTags tags={member.tags} /> : null}
     </>
   );
@@ -111,7 +135,7 @@ export default function TeamMemberCard({
           <Link
             href={profileHref}
             className="member-card__avatar-link"
-            aria-label={`View ${member.name} profile`}
+            aria-label={lang === "zh" ? `查看 ${displayName} 主页` : `View ${displayName} profile`}
           >
             {avatar}
           </Link>
@@ -120,7 +144,12 @@ export default function TeamMemberCard({
         )}
       </div>
       <div className="member-card__body">
-        <MemberCardHeader member={member} metaLine={metaLine} profileHref={profileHref} />
+        <MemberCardHeader
+          displayName={displayName}
+          email={member.email}
+          metaLine={metaLine}
+          profileHref={profileHref}
+        />
         {profileHref ? (
           <Link href={profileHref} className="member-card__profile-link member-card__profile-link--details">
             {detailsBlock}

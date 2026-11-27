@@ -1,6 +1,6 @@
 ---
 startDate: 2025
-name: JunHao Chen
+name: Junhao Chen
 photo: photo.jpg
 bio: Master's student at AI4GC Lab working on multimodal generation and multimodal reasoning.
 profile: true
@@ -16,7 +16,7 @@ tags:
 
 ## About Me
 
-Hi! I'm **JunHao Chen(陈俊豪)**, a master's student at AI4GC Lab, Zhejiang University, advised by Prof. [Shengyu Zhang](https://person.zju.edu.cn/shengyuzhang). My research focuses on **multimodal generation** and **multimodal reasoning**, with an interest in building models that can better understand, generate, and reason across different modalities.
+Hi! I'm **Junhao Chen (陈俊豪)**, a master's student at AI4GC Lab, Zhejiang University, advised by Prof. [Shengyu Zhang](/shengyu-zhang). My research focuses on **multimodal generation** and **multimodal reasoning**, with an interest in building models that can better understand, generate, and reason across different modalities.
 
 ## Education
 

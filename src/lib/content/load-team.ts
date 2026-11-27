@@ -27,6 +27,7 @@ type LoadedMemberFile = {
   memberFolder: string;
   member: TeamMember;
   body: string;
+  bodyZh?: string;
 };
 
 // Member folder -> repo add order (≈ PR submission order). See member-order.json.
@@ -90,6 +91,11 @@ function loadMemberFile(
       ? undefined
       : String(parsed.startDate).trim();
 
+  const endDate =
+    parsed.endDate === undefined || parsed.endDate === null
+      ? undefined
+      : String(parsed.endDate).trim();
+
   if (role === "member" && !startDate) {
     throw new Error(
       `Missing startDate in ${filePath}. Add enrollment or join date (e.g. 2024 or Fall 2024).`,
@@ -98,6 +104,15 @@ function loadMemberFile(
 
   const id = resolveId(parsed.id, memberFolder);
   const body = rewriteMemberBodyAssets(content.trim(), group, memberFolder);
+  const zhFilePath = filePath.replace(/index\.md$/i, "index.zh.md");
+  let bodyZh: string | undefined;
+  if (zhFilePath !== filePath && existsSync(zhFilePath)) {
+    const { content: zhContent } = matter(readFileSync(zhFilePath, "utf-8"));
+    const trimmedZh = zhContent.trim();
+    if (trimmedZh) {
+      bodyZh = rewriteMemberBodyAssets(trimmedZh, group, memberFolder);
+    }
+  }
   const profile = parsed.profile === true ? memberFolder : undefined;
   const { email, links: linksWithoutMailto } = resolveMemberEmail(parsed.email, parsed.links);
   const links = linksWithoutMailto;
@@ -106,13 +121,19 @@ function loadMemberFile(
 
   const member = teamMemberSchema.parse({
     name: parsed.name,
+    nameZh: parsed.nameZh,
     photo,
     heroBackground,
     bio: parsed.bio,
+    bioZh: parsed.bioZh,
     degree: parsed.degree,
+    degreeZh: parsed.degreeZh,
+    placement: parsed.placement,
+    placementZh: parsed.placementZh,
     order: parsed.order,
     id,
     startDate,
+    endDate,
     profile,
     noindex: parsed.noindex,
     tags: parsed.tags,
@@ -125,6 +146,7 @@ function loadMemberFile(
     memberFolder,
     member,
     body,
+    bodyZh,
   };
 }
 
@@ -257,6 +279,15 @@ export const loadMemberProfile = cache((slug: string): MemberProfile | null => {
     slug: match.member.profile!,
     body: match.body,
     segments: resolveProfileBody(match.body, match.group, match.memberFolder).segments,
+    ...(match.bodyZh
+      ? {
+          segmentsZh: resolveProfileBody(
+            match.bodyZh,
+            match.group,
+            match.memberFolder,
+          ).segments,
+        }
+      : {}),
     member: match.member,
     group: match.group,
   };
@@ -277,6 +308,7 @@ export function loadTeamContent(): TeamContent {
     pi: loadPi(),
     ...groups,
     openings: site.team.openings,
+    openingsZh: site.team.openingsZh ?? null,
     openingsForm: site.team.openingsForm ?? null,
     sponsors: site.team.sponsors,
   };

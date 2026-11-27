@@ -1,7 +1,9 @@
 ---
 title: 'ThinkRec: Thinking-based Recommendation via LLM'
-date: April 2026
+date: Apr 2026
 authorId: qihang-yu-2023-12621026
+cover: thinkrec.webp
+coverAlt: ThinkRec thinking-based recommendation overview
 links:
   - kind: paper
     href: https://arxiv.org/abs/2505.15091

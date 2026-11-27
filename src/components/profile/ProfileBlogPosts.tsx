@@ -1,7 +1,10 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Tag from "@/components/site/Tag";
-import { newsDateTimeAttr } from "@/lib/content/date";
+import { formatDisplayDate, newsDateTimeAttr } from "@/lib/content/date";
+import { pick, useLang } from "@/lib/i18n/language-context";
 import type { BlogChannel, BlogPost } from "@/types/lab";
 
 type ProfileBlogPostsProps = {
@@ -30,11 +33,13 @@ function ProfileBlogChannelCard({ channel }: { channel: BlogChannel }) {
 }
 
 function ProfileBlogPostCard({ post }: { post: BlogPost }) {
+  const { lang } = useLang();
+
   return (
     <Link href={`/blog/${post.id}`} className="profile-blog-card profile-blog-card--onsite">
       <div className="profile-blog-card__content">
         <p className="profile-blog-card__eyebrow">
-          <time dateTime={newsDateTimeAttr(post.date)}>{post.date}</time>
+          <time dateTime={newsDateTimeAttr(post.date)}>{formatDisplayDate(post.date, lang)}</time>
         </p>
         <p className="profile-blog-card__title">{post.title}</p>
         {post.desc ? <p className="profile-blog-card__desc">{post.desc}</p> : null}
@@ -79,6 +84,8 @@ function ProfileBlogGroup({
 }
 
 export default function ProfileBlogPosts({ title, channels, posts }: ProfileBlogPostsProps) {
+  const { lang } = useLang();
+
   if (channels.length === 0 && posts.length === 0) {
     return null;
   }
@@ -89,7 +96,7 @@ export default function ProfileBlogPosts({ title, channels, posts }: ProfileBlog
 
       <div className="profile-markdown-blog__groups">
         {channels.length > 0 ? (
-          <ProfileBlogGroup label="External" layout="channels">
+          <ProfileBlogGroup label={pick(lang, "External", "外部渠道")} layout="channels">
             {channels.map((channel) => (
               <ProfileBlogChannelCard
                 key={`${channel.platform}-${channel.href}-${channel.label}`}
@@ -100,7 +107,7 @@ export default function ProfileBlogPosts({ title, channels, posts }: ProfileBlog
         ) : null}
 
         {posts.length > 0 ? (
-          <ProfileBlogGroup label="On-site">
+          <ProfileBlogGroup label={pick(lang, "On-site", "站内文章")}>
             {posts.map((post) => (
               <ProfileBlogPostCard key={post.id} post={post} />
             ))}

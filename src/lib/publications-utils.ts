@@ -20,6 +20,7 @@ export function groupPublicationsByYear(items: PublicationItem[]) {
 
 export function normalizeHonorLabel(value: string): string {
   const trimmed = value.trim();
+  if (/^findings$/i.test(trimmed)) return "";
   if (/^oral$/i.test(trimmed)) return "Oral";
   if (/^highlight$/i.test(trimmed)) return "Highlight";
   if (/^spotlight$/i.test(trimmed)) return "Spotlight";
@@ -56,7 +57,12 @@ export function normalizeVenueLabel(venue: string): string {
     return "arXiv";
   }
 
-  return trimmed;
+  const withoutVolume = trimmed.replace(/\s*\(\d+\)\s*$/, "").trim();
+  if (/^frontiers?\s+inf\.?\s+technol\.?\s+electron\.?\s+eng\.?$/i.test(withoutVolume)) {
+    return "FITEE";
+  }
+
+  return withoutVolume;
 }
 
 export function parsePublicationVenue(venue: string): ParsedPublicationVenue {

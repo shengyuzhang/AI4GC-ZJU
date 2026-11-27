@@ -79,10 +79,14 @@ function parseProjects(raw: unknown, moduleId?: string): HomeProject[] {
     });
   });
 
-  // Projects are authored oldest→newest (each new project is appended to the
-  // YAML). Display newest first everywhere (homepage panel + /projects) so the
-  // most recently submitted work leads.
-  return projects.reverse();
+  // Projects with explicit `order` appear first in ascending order; unordered
+  // entries keep newest-first (reversed YAML) ordering afterwards.
+  const reversed = [...projects].reverse();
+  return reversed.sort((a, b) => {
+    const orderA = a.order ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.order ?? Number.MAX_SAFE_INTEGER;
+    return orderA - orderB;
+  });
 }
 
 function parsePartners(raw: unknown, moduleId?: string): HomePartner[] {
@@ -326,7 +330,7 @@ function loadModulesFromDir(): HomeModule[] {
   const order = loadModuleOrder([...byId.keys()]);
   return order
     .map((id) => byId.get(id))
-    .filter((entry): entry is HomeModule => entry !== undefined);
+    .filter((entry): entry is HomeModule => entry !== undefined && entry.enabled !== false);
 }
 
 function loadHomeFromDir(): HomeContent {

@@ -20,10 +20,6 @@ links:
     href: 'https://dblp.org/pid/400/5097.html'
   - label: LinkedIn
     href: 'https://www.linkedin.com/in/yurun-chen-4a7a43294/'
-  - label: X/Twitter
-    href: 'https://x.com/intent/follow?original_referer=https%3A%2F%2Fyurunchen.github.io%2F&ref_src=twsrc%5Etfw%7Ctwcamp%5Ebuttonembed%7Ctwterm%5Efollow%7Ctwgr%5EYRChen_AIsafety&screen_name=YRChen_AIsafety'
-  - label: RedNote (小红书)
-    href: 'https://www.xiaohongshu.com/user/profile/606aafd300000000010036a3'
   - label: Homepage
     href: 'https://yurunchen.github.io/'
   - label: RedNote (小红书)

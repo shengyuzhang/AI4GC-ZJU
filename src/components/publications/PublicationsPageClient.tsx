@@ -5,14 +5,40 @@ import { useSearchParams } from "next/navigation";
 import ContentSection from "@/components/layout/ContentSection";
 import PublicationEntry from "@/components/site/PublicationEntry";
 import SegmentedControl from "@/components/site/SegmentedControl";
+import { pick, useLang, type Lang } from "@/lib/i18n/language-context";
 import { isPreprintVenue, publicationYear } from "@/lib/publications-utils";
 import type { GitHubStarsMap } from "@/lib/github-stars";
 import type { PublicationItem } from "@/types/lab";
 
 const ALL = "all";
+const SELECTED = "selected";
 const BEFORE = "before";
 const CURRENT_YEAR = new Date().getFullYear();
-const OLD_BOUNDARY = CURRENT_YEAR - 3; // years strictly before this fall into "Before {OLD_BOUNDARY}"
+
+const TOPIC_ORDER = [
+  "Device-Cloud & Collaboration",
+  "Multimodal Agents & GUI",
+  "Efficient Generation & KV Cache",
+  "Multimodal Learning & Applications",
+] as const;
+
+const TOPIC_LABELS_ZH: Record<string, string> = {
+  "Device-Cloud & Collaboration": "端云协同与高效微调",
+  "Multimodal Agents & GUI": "多模态与终端智能体",
+  "Efficient Generation & KV Cache": "高效生成与 KV 缓存",
+  "Multimodal Learning & Applications": "多模态理解与应用",
+};
+
+function sortTopics(topics: string[]): string[] {
+  return [...topics].sort((a, b) => {
+    const ia = TOPIC_ORDER.indexOf(a as (typeof TOPIC_ORDER)[number]);
+    const ib = TOPIC_ORDER.indexOf(b as (typeof TOPIC_ORDER)[number]);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+}
 
 type PublicationsPageClientProps = {
   publications: PublicationItem[];
@@ -29,23 +55,20 @@ export default function PublicationsPageClient({
   scholarUrl,
   dblpUrl,
 }: PublicationsPageClientProps) {
+  const { lang } = useLang();
   const [query, setQuery] = useState("");
+  const [scope, setScope] = useState<string>(ALL);
   const [year, setYear] = useState<string>(ALL);
   const [topic, setTopic] = useState<string>(ALL);
 
-  // Deep links like /publications?focus=<cite-key> (e.g. from homepage research
-  // directions) center the target entry and briefly highlight it. We read the
-  // target from the query string rather than a URL hash: the App Router drops
-  // the hash on cached client navigations, but tracks query params reliably, so
-  // useSearchParams re-fires this on every arrival. Any collapsed year section
-  // containing the target is expanded first.
+  // Deep links like /publications?focus=<cite-key> center the target entry and
+  // briefly highlight it, expanding any collapsed year section first.
   const searchParams = useSearchParams();
   const focusId = searchParams.get("focus");
   useEffect(() => {
     if (!focusId) return;
     let raf = 0;
     let timeout = 0;
-    // Retry for a short window in case the target hasn't been laid out yet.
     const focus = (remaining: number) => {
       const target = document.getElementById(focusId);
       if (!target) {
@@ -56,7 +79,6 @@ export default function PublicationsPageClient({
         if (node instanceof HTMLDetailsElement) node.open = true;
       }
       target.scrollIntoView({ behavior: "smooth", block: "center" });
-      // Restart the animation even if the class is already present.
       target.classList.remove("publication-entry--flash");
       void target.offsetWidth;
       target.classList.add("publication-entry--flash");
@@ -70,68 +92,107 @@ export default function PublicationsPageClient({
     };
   }, [focusId]);
 
-  const topics = useMemo(() => {
-    const set = new Set<string>();
-    for (const pub of publications) for (const t of pub.topics) set.add(t);
-    return [...set].sort((a, b) => a.localeCompare(b));
+  const maxYear = useMemo(() => {
+    const pubYears = publications
+      .map((pub) => publicationYear(pub.venue))
+      .filter((y) => y > 0);
+    return Math.max(CURRENT_YEAR, ...pubYears);
   }, [publications]);
 
-  // Search + topic filtering (year handled separately via buckets).
+  const oldBoundary = maxYear - 3;
+  const recentYears = useMemo(
+    () => [maxYear, maxYear - 1, maxYear - 2, maxYear - 3],
+    [maxYear],
+  );
+
+  const hasSelected = useMemo(
+    () => publications.some((pub) => pub.selected),
+    [publications],
+  );
+
+  const topics = useMemo(() => {
+    const set = new Set<string>();
+    for (const pub of publications) {
+      for (const t of pub.topics) {
+        if (!/^others$/i.test(t)) {
+          set.add(t);
+        }
+      }
+    }
+    return sortTopics([...set]);
+  }, [publications]);
+
+  // Search + scope + topic filtering (year handled separately via buckets).
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return publications.filter((pub) => {
+      if (scope === SELECTED && !pub.selected) return false;
       if (topic !== ALL && !pub.topics.includes(topic)) return false;
       if (q && !`${pub.title} ${pub.authors} ${pub.venue}`.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [publications, query, topic]);
+  }, [publications, query, scope, topic]);
 
   const visible = useMemo(() => {
     return filtered.filter((pub) => {
       if (year === ALL) return true;
       const y = publicationYear(pub.venue);
-      if (year === BEFORE) return y > 0 && y < OLD_BOUNDARY;
+      if (year === BEFORE) return y > 0 && y < oldBoundary;
       return String(y) === year;
     });
-  }, [filtered, year]);
+  }, [filtered, year, oldBoundary]);
 
   const atYear = (items: PublicationItem[], y: number) =>
     items.filter((p) => publicationYear(p.venue) === y);
   const beforeItems = visible.filter((p) => {
     const y = publicationYear(p.venue);
-    return y > 0 && y < OLD_BOUNDARY;
+    return y > 0 && y < oldBoundary;
   });
 
-  const currentPubs = atYear(visible, CURRENT_YEAR);
-  const prevPubs = atYear(visible, CURRENT_YEAR - 1);
+  const filterActive = query.trim() !== "" || scope !== ALL || topic !== ALL || year !== ALL;
+  const beforeLabel = pick(lang, `Before ${oldBoundary}`, `${oldBoundary} 年之前`);
 
-  const filterActive = query.trim() !== "" || topic !== ALL || year !== ALL;
+  const scopeOptions = [
+    { value: ALL, label: pick(lang, "All", "全部") },
+    { value: SELECTED, label: pick(lang, "Selected", "代表作") },
+  ];
 
   const yearOptions = [
-    { value: ALL, label: "All" },
-    { value: String(CURRENT_YEAR), label: String(CURRENT_YEAR) },
-    { value: String(CURRENT_YEAR - 1), label: String(CURRENT_YEAR - 1) },
-    { value: String(CURRENT_YEAR - 2), label: String(CURRENT_YEAR - 2) },
-    { value: String(CURRENT_YEAR - 3), label: String(CURRENT_YEAR - 3) },
-    { value: BEFORE, label: `Before ${OLD_BOUNDARY}` },
+    { value: ALL, label: pick(lang, "All", "全部") },
+    ...recentYears.map((y) => ({ value: String(y), label: String(y) })),
+    { value: BEFORE, label: beforeLabel },
   ];
-  const topicOptions = [{ value: ALL, label: "All" }, ...topics.map((t) => ({ value: t, label: t }))];
+
+  const topicOptions = [
+    { value: ALL, label: pick(lang, "All", "全部") },
+    ...topics.map((t) => ({ value: t, label: pick(lang, t, TOPIC_LABELS_ZH[t]) })),
+  ];
 
   const renderEntry = (pub: PublicationItem) => (
     <PublicationEntry key={pub.id} pub={pub} githubStars={githubStars} authorLinks={authorLinks} />
   );
 
-  const hasAny =
-    currentPubs.length + prevPubs.length + beforeItems.length +
-      atYear(visible, CURRENT_YEAR - 2).length + atYear(visible, CURRENT_YEAR - 3).length >
-    0;
+  const hasAny = visible.length > 0;
 
   return (
     <main>
       <ContentSection className="section-page-body">
+        <header className="projects-page__head">
+          <h1 className="section-title-lg">{pick(lang, "Publications", "学术论文")}</h1>
+          <p className="projects-page__lead">
+            {pick(
+              lang,
+              "Peer-reviewed conference papers, journal articles, and recent preprints from AI4GC Lab.",
+              "AI4GC 实验室发表的国际会议、期刊论文及最新预印本。",
+            )}
+          </p>
+        </header>
+
         {scholarUrl || dblpUrl ? (
           <p className="publications-also-on">
-            <span className="publications-also-on__label">Full, up-to-date list also on</span>
+            <span className="publications-also-on__label">
+              {pick(lang, "Full, up-to-date list also on", "完整最新论文列表亦可查阅")}
+            </span>
             {scholarUrl ? (
               <a
                 href={scholarUrl}
@@ -154,6 +215,7 @@ export default function PublicationsPageClient({
             ) : null}
           </p>
         ) : null}
+
         <div className="publications-toolbar">
           <div className="publications-search">
             <svg className="publications-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -165,14 +227,32 @@ export default function PublicationsPageClient({
               className="publications-search__input"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search title, author, or venue…"
-              aria-label="Search publications"
+              placeholder={pick(lang, "Search title, author, or venue…", "搜索论文标题、作者或会议/期刊…")}
+              aria-label={pick(lang, "Search publications", "搜索论文")}
             />
           </div>
           <div className="publications-toolbar__filters">
-            <SegmentedControl value={year} options={yearOptions} onChange={setYear} ariaLabel="Filter publications by year" />
+            {hasSelected ? (
+              <SegmentedControl
+                value={scope}
+                options={scopeOptions}
+                onChange={setScope}
+                ariaLabel={pick(lang, "Filter publications by selection", "筛选代表作或全部论文")}
+              />
+            ) : null}
+            <SegmentedControl
+              value={year}
+              options={yearOptions}
+              onChange={setYear}
+              ariaLabel={pick(lang, "Filter publications by year", "按年份筛选论文")}
+            />
             {topics.length > 0 ? (
-              <SegmentedControl value={topic} options={topicOptions} onChange={setTopic} ariaLabel="Filter publications by topic" />
+              <SegmentedControl
+                value={topic}
+                options={topicOptions}
+                onChange={setTopic}
+                ariaLabel={pick(lang, "Filter publications by topic", "按研究方向筛选论文")}
+              />
             ) : null}
           </div>
         </div>
@@ -180,35 +260,57 @@ export default function PublicationsPageClient({
         <div className="publications-list">
           {year === ALL ? (
             <>
-              <SplitYearSection label={String(CURRENT_YEAR)} items={currentPubs} render={renderEntry} />
-              <SplitYearSection label={String(CURRENT_YEAR - 1)} items={prevPubs} render={renderEntry} />
-              <CollapsibleYear
-                label={String(CURRENT_YEAR - 2)}
-                items={atYear(visible, CURRENT_YEAR - 2)}
-                open={filterActive}
+              <SplitYearSection
+                label={String(maxYear)}
+                items={atYear(visible, maxYear)}
+                lang={lang}
+                render={renderEntry}
+              />
+              <SplitYearSection
+                label={String(maxYear - 1)}
+                items={atYear(visible, maxYear - 1)}
+                lang={lang}
                 render={renderEntry}
               />
               <CollapsibleYear
-                label={String(CURRENT_YEAR - 3)}
-                items={atYear(visible, CURRENT_YEAR - 3)}
+                label={String(maxYear - 2)}
+                items={atYear(visible, maxYear - 2)}
                 open={filterActive}
+                lang={lang}
                 render={renderEntry}
               />
               <CollapsibleYear
-                label={`Before ${OLD_BOUNDARY}`}
+                label={String(maxYear - 3)}
+                items={atYear(visible, maxYear - 3)}
+                open={filterActive}
+                lang={lang}
+                render={renderEntry}
+              />
+              <CollapsibleYear
+                label={beforeLabel}
                 items={beforeItems}
                 open={filterActive}
+                lang={lang}
                 render={renderEntry}
               />
             </>
           ) : year === BEFORE ? (
-            <SplitYearSection label={`Before ${OLD_BOUNDARY}`} items={beforeItems} render={renderEntry} />
+            <SplitYearSection
+              label={beforeLabel}
+              items={beforeItems}
+              lang={lang}
+              render={renderEntry}
+            />
           ) : (
-            <SplitYearSection label={year} items={visible} render={renderEntry} />
+            <SplitYearSection label={year} items={visible} lang={lang} render={renderEntry} />
           )}
         </div>
 
-        {!hasAny ? <p className="publications-empty">No publications match your filters.</p> : null}
+        {!hasAny ? (
+          <p className="publications-empty">
+            {pick(lang, "No publications match your filters.", "没有符合筛选条件的论文。")}
+          </p>
+        ) : null}
       </ContentSection>
     </main>
   );
@@ -217,10 +319,12 @@ export default function PublicationsPageClient({
 function SplitYearSection({
   label,
   items,
+  lang,
   render,
 }: {
   label: string;
   items: PublicationItem[];
+  lang: Lang;
   render: (pub: PublicationItem) => ReactNode;
 }) {
   if (items.length === 0) {
@@ -238,12 +342,16 @@ function SplitYearSection({
         <>
           {published.length > 0 ? (
             <div className="publication-subgroup">
-              <h3 className="publication-subgroup__heading">Published</h3>
+              <h3 className="publication-subgroup__heading">
+                {pick(lang, "Published", "正式发表")}
+              </h3>
               {published.map(render)}
             </div>
           ) : null}
           <div className="publication-subgroup">
-            <h3 className="publication-subgroup__heading">Preprints · arXiv</h3>
+            <h3 className="publication-subgroup__heading">
+              {pick(lang, "Preprints", "预印本")}
+            </h3>
             {preprints.map(render)}
           </div>
         </>
@@ -256,11 +364,13 @@ function CollapsibleYear({
   label,
   items,
   open,
+  lang,
   render,
 }: {
   label: string;
   items: PublicationItem[];
   open: boolean;
+  lang: Lang;
   render: (pub: PublicationItem) => ReactNode;
 }) {
   if (items.length === 0) {
@@ -275,7 +385,9 @@ function CollapsibleYear({
           </svg>
         </span>
         <span className="publication-collapse__label">{label}</span>
-        <span className="publication-collapse__count">{items.length} papers</span>
+        <span className="publication-collapse__count">
+          {pick(lang, `${items.length} papers`, `${items.length} 篇`)}
+        </span>
       </summary>
       <div className="publication-collapse__body">{items.map(render)}</div>
     </details>

@@ -3,7 +3,7 @@ startDate: 2026
 name: Kuncheng Lin
 photo: photo.jpg
 bio: >-
-  Incoming Master's student working on GUI agents
+  Master's student working on GUI agents
 tags:
   - AI Agents
   - Multimodal Intelligence

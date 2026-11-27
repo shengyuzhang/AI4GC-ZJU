@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, type CSSProperties } from "react";
+import { useMemo } from "react";
 import HeroBanner from "@/components/HeroBanner";
 import HomeHeroMotion from "@/components/home/HomeHeroMotion";
 import HomeModules from "@/components/home/HomeModules";
@@ -40,23 +40,15 @@ export default function HomePageClient({
           channels={home.hero.channels}
           aside={
             home.hero.brandMark ? (
-              <div
-                className="site-hero__brand-mark-frame"
-                style={
-                  {
-                    "--brand-mark-src": `url("${home.hero.brandMark}")`,
-                  } as CSSProperties
-                }
-              >
+              <div className="site-hero__brand-mark-frame">
                 <Image
                   src={home.hero.brandMark}
-                  alt={`${home.hero.title} mark`}
-                  width={847}
-                  height={766}
+                  alt={`${home.hero.title} emblem`}
+                  width={815}
+                  height={520}
                   className="site-hero__brand-mark"
                   priority
                 />
-                <span className="site-hero__brand-mark-flow" aria-hidden="true" />
               </div>
             ) : undefined
           }

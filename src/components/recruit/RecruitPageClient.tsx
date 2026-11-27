@@ -4,8 +4,9 @@ import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, Clock, Hourglass, MapPin, type LucideIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import ContentSection from "@/components/layout/ContentSection";
+import LinkChip from "@/components/site/LinkChip";
 import MemberAvatar from "@/components/site/MemberAvatar";
-import { newsDateTimeAttr } from "@/lib/content/date";
+import { formatDisplayDate, newsDateTimeAttr } from "@/lib/content/date";
 import { pick, useLang, type Lang } from "@/lib/i18n/language-context";
 import { cn } from "@/lib/utils";
 import type { RecruitPage, RecruitProject } from "@/types/lab";
@@ -97,11 +98,29 @@ export default function RecruitPageClient({ page, projects }: RecruitPageClientP
               </li>
             ))}
           </ul>
+        ) : projects.length === 0 ? (
+          <div className="recruit-empty-card">
+            <p className="recruit-empty-card__title">
+              {pick(
+                lang,
+                "PhD-led project postings are currently being updated",
+                "博士生专项课题招募列表正在更新中",
+              )}
+            </p>
+            <p className="recruit-empty-card__desc">
+              {pick(
+                lang,
+                "Applications for Postdoctoral Researchers, Ph.D. / Master's admissions, and Research Internships remain open year-round via the lab recruiting form.",
+                "实验室常年招收博士后、博士研究生、硕士研究生及科研实习生。即使当前暂无专项课题挂出，也欢迎直接填写统一招募表单与我们联系。",
+              )}
+            </p>
+            <div className="site-link-chip-list">
+              <LinkChip link={page.apply} />
+            </div>
+          </div>
         ) : (
           <p className="recruit-empty">
-            {projects.length === 0
-              ? pick(lang, "No open projects at the moment.", "目前暂无开放项目。")
-              : pick(lang, "No projects match this filter.", "没有符合该筛选条件的项目。")}
+            {pick(lang, "No projects match this filter.", "没有符合该筛选条件的项目。")}
           </p>
         )}
       </ContentSection>
@@ -153,7 +172,7 @@ function RecruitProjectCard({ project, lang, applyHref, applyLabel }: RecruitPro
             #{project.id}
           </code>
           <time className="recruit-card__date" dateTime={newsDateTimeAttr(project.postedAt)}>
-            {project.postedAt}
+            {formatDisplayDate(project.postedAt, lang)}
           </time>
         </span>
       </div>
@@ -188,7 +207,7 @@ function RecruitProjectCard({ project, lang, applyHref, applyLabel }: RecruitPro
             <>
               <MemberAvatar src={mentor.photo} name={mentor.name} size="sm" className="recruit-mentor__avatar" />
               <span className="recruit-mentor__text">
-                <span className="recruit-mentor__role">{pick(lang, "PhD mentor", "博士生导师")}</span>
+                <span className="recruit-mentor__role">{pick(lang, "PhD mentor", "带队博士生")}</span>
                 <span className="recruit-mentor__name">{mentor.name}</span>
               </span>
             </>
@@ -252,7 +271,7 @@ function RecruitProjectCard({ project, lang, applyHref, applyLabel }: RecruitPro
             className="recruit-btn"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${applyLabel} — ${project.title}`}
+            aria-label={`${applyLabel} — ${pick(lang, project.title, project.titleZh)}`}
           >
             {pick(lang, "Apply", "申请")}
             <ArrowUpRight aria-hidden="true" size={15} />

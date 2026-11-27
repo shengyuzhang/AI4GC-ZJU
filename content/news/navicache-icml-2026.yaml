@@ -1,16 +1,23 @@
 date: May 2026
 title: NaviCache accepted to ICML 2026
+titleZh: NaviCache 被 ICML 2026 接收
+type: Paper
+typeZh: 论文
 desc: >-
   NaviCache reformulates feature caching in video diffusion models as an
   inertial navigation problem, enabling plug-and-play, calibration-free
   acceleration with a dual-state test-time self-calibration engine.
+descZh: >-
+  NaviCache 将视频扩散模型中的特征缓存重构为惯性导航问题，借助双状态测试时自校准引擎实现免校准、即插即用的视频生成加速。
 featured: true
 image: /blog-assets/navicache-icml-2026/navicache-overview.webp
 imageAlt: NaviCache test-time self-calibration caching framework overview
 links:
   - label: Blog
+    labelZh: 博客
     href: /blog/navicache-icml-2026
   - label: Paper
+    labelZh: 论文
     href: https://arxiv.org/abs/2606.26795
     external: true
   - label: GitHub

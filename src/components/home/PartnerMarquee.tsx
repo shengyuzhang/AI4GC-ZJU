@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { getInitials } from "@/lib/initials";
+import { pick, useLang } from "@/lib/i18n/language-context";
 import { cn } from "@/lib/utils";
 import type { HomePartner } from "@/types/lab";
 
@@ -104,25 +105,27 @@ function PartnerMarqueeItem({ partner }: { partner: HomePartner }) {
 }
 
 export default function PartnerMarquee({ partners }: PartnerMarqueeProps) {
-  const loop = [...partners, ...partners];
+  const { lang } = useLang();
 
   return (
-    <div className="partner-marquee" role="region" aria-label="Collaborators and partners">
-      <div className="partner-marquee__viewport">
-        <ul className="partner-marquee__track">
-          {loop.map((partner, index) => (
-            <li
-              key={`${partner.id}-${index}`}
-              className={cn(
-                "partner-marquee__item",
-                partner.kind === "person" && "partner-marquee__item--person",
-              )}
-            >
-              <PartnerMarqueeItem partner={partner} />
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div
+      className="partner-marquee partner-marquee--static"
+      role="region"
+      aria-label={pick(lang, "Collaborators and partners", "合作伙伴与合作学者")}
+    >
+      <ul className="partner-marquee__track">
+        {partners.map((partner) => (
+          <li
+            key={partner.id}
+            className={cn(
+              "partner-marquee__item",
+              partner.kind === "person" && "partner-marquee__item--person",
+            )}
+          >
+            <PartnerMarqueeItem partner={partner} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

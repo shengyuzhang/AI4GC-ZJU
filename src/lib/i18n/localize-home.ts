@@ -34,6 +34,7 @@ function localizeModule(module: HomeModule, lang: Lang): HomeModule {
           ...project,
           desc: pick(lang, project.desc, project.descZh),
           period: pick(lang, project.period, project.periodZh),
+          links: project.links.map((link) => localizeLink(link, lang)),
         })),
       };
     case "prose":
@@ -121,6 +122,11 @@ export function localizeHome(home: HomeContent, lang: Lang): HomeContent {
       subtitle: pick(lang, home.hero.subtitle, home.hero.subtitleZh),
       kicker: pick(lang, home.hero.kicker, home.hero.kickerZh),
       actions: home.hero.actions.map((action) => localizeLink(action, lang)),
+      channels: home.hero.channels.map((channel) => ({
+        ...channel,
+        label: pick(lang, channel.label, channel.labelZh),
+        desc: pick(lang, channel.desc, channel.descZh),
+      })),
     },
     modules: home.modules.map((module) => localizeModule(module, lang)),
   };
