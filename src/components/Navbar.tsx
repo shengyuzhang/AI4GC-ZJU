@@ -13,12 +13,18 @@ import type { LinkItem } from "@/types/lab";
 type NavbarProps = {
   name: string;
   logo: string;
+  schoolLogo?: string;
+  schoolName: string;
+  schoolHref: string;
   nav: LinkItem[];
 };
 
 export default function Navbar({
   name,
   logo,
+  schoolLogo,
+  schoolName,
+  schoolHref,
   nav,
 }: NavbarProps) {
   const pathname = usePathname();
@@ -67,6 +73,25 @@ export default function Navbar({
     >
       <div className="site-container site-nav__inner">
         <div className="site-nav__brand">
+          {schoolLogo ? (
+            <a
+              href={schoolHref}
+              className="site-nav__school-logo"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={pick(lang, schoolName, "浙江大学")}
+            >
+              <Image
+                src={schoolLogo}
+                alt=""
+                width={88}
+                height={88}
+                className="site-nav__school-logo-img"
+                priority
+              />
+            </a>
+          ) : null}
+          {schoolLogo ? <span className="site-nav__brand-divider" aria-hidden="true" /> : null}
           <Link href="/" className="site-nav__logo" onClick={closeMenu}>
             <Image
               src={logo}

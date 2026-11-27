@@ -12,6 +12,7 @@ url: "https://ai4gc.org"
 # (controls both robots.txt and per-page robots meta).
 indexable: true
 logo: /content-assets/ai4gclab/ai4gc-lockup-qiushi.png
+schoolLogo: /content-assets/zju/zju.svg
 schoolName: Zhejiang University
 schoolHref: https://www.zju.edu.cn/english/
 favicon: /content-assets/site/favicon.svg

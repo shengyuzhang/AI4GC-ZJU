@@ -614,8 +614,31 @@ button,
 .site-nav__brand {
   display: flex;
   align-items: center;
+  gap: 0.65rem;
   flex-shrink: 0;
   min-width: 0;
+}
+
+.site-nav__brand-divider {
+  width: 1px;
+  height: 1.5rem;
+  background: var(--color-hairline);
+  flex-shrink: 0;
+}
+
+.site-nav__school-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.site-nav__school-logo img,
+.site-nav__school-logo-img {
+  display: block;
+  height: var(--size-logo-height);
+  width: var(--size-logo-height);
+  max-width: var(--size-logo-height);
 }
 
 .site-nav__logo {
@@ -5004,7 +5027,15 @@ main:has(.section-page-body--profile-member) .site-hero__subtitle {
 
 @media (max-width: 479px) {
   :root {
-    --size-logo-height: 1.85rem;
+    --size-logo-height: 1.65rem;
+  }
+
+  .site-nav__brand {
+    gap: 0.5rem;
+  }
+
+  .site-nav__brand-divider {
+    height: 1.15rem;
   }
 
   .member-card--compact {
