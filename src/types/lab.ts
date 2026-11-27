@@ -226,6 +226,7 @@ export type PartnerKind = "company" | "lab" | "person";
 export type HomePartner = {
   id: string;
   name: string;
+  nameZh?: string;
   kind: PartnerKind;
   logo?: string;
   photo?: string;

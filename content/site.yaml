@@ -4,7 +4,7 @@ name: AI4GC Lab
 tagline: Artificial Intelligence for Generative Computing · School of Software Technology, Zhejiang University.
 # taglineZh / labelZh: Chinese strings shown when the site language toggle is set to 中文.
 taglineZh: 生成计算实验室 · 浙江大学软件学院
-description: AI4GC Lab (Artificial Intelligence for Generative Computing) at the School of Software Technology, Zhejiang University — efficient multimodal models, agents, and device-cloud systems.
+description: AI4GC Lab (Artificial Intelligence for Generative Computing) at the School of Software Technology, Zhejiang University — visual and multimodal generation, multimodal agents, and device–cloud collaborative systems.
 # Absolute production URL for canonical links, sitemap, and share previews.
 # Leave empty during development; set at launch (or override with the SITE_URL env var).
 url: "https://ai4gc.org"
@@ -12,8 +12,6 @@ url: "https://ai4gc.org"
 # (controls both robots.txt and per-page robots meta).
 indexable: true
 logo: /content-assets/ai4gclab/ai4gc-lockup-qiushi.png
-logoMark: /content-assets/ai4gclab/ai4gc-mark-qiushi.svg
-schoolLogo: /content-assets/zju/zju.svg
 schoolName: Zhejiang University
 schoolHref: https://www.zju.edu.cn/english/
 favicon: /content-assets/site/favicon.svg
@@ -95,11 +93,13 @@ pages:
 
 team:
   openings: >-
-    We welcome motivated postdoctoral researchers, Ph.D. and Master's students, and
-    research interns working on efficient multimodal models, agents, and device-cloud
-    systems. Interested applicants are invited to submit the recruiting form.
+    We post specific PhD-led research project internship openings from time to time
+    on our official RedNote (Xiaohongshu) channel. We also welcome postdoctoral
+    researchers, Ph.D. and Master's students, and research interns working on
+    visual generation (image & video), multimodal agents, and device-cloud systems
+    to apply via the recruiting form.
   openingsZh: >-
-    实验室常年招收高效多模态模型、智能体与端云协同系统方向的博士后、博士研究生、硕士研究生及科研实习生，欢迎有志同学填写招募表单联系申请。
+    实验室会在小红书账号不定期发布具体课题的科研实习生招募；同时常年招收图像与视频视觉生成、多模态智能体与端云协同系统方向的博士后、博士研究生、硕士研究生及科研实习生，欢迎填写招募表单联系申请。
   openingsForm:
     label: Recruiting Form
     labelZh: 填写招募表单

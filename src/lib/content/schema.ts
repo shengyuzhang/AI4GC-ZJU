@@ -241,6 +241,7 @@ export const homePartnerSchema = z
   .object({
     id: z.string(),
     name: z.string(),
+    nameZh: z.string().optional(),
     kind: partnerKindSchema.optional(),
     logo: z.string().optional(),
     image: z.string().optional(),
@@ -464,6 +465,7 @@ export const siteConfigSchema = z.object({
 export const recruitPageSchema = z.object({
   intro: z.string().optional(),
   introZh: z.string().optional(),
+  primaryChannel: linkItemSchema.optional(),
   apply: linkItemSchema,
 });
 

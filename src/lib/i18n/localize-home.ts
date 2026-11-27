@@ -60,8 +60,14 @@ function localizeModule(module: HomeModule, lang: Lang): HomeModule {
         links: module.links.map((link) => localizeLink(link, lang)),
       };
     case "partners":
-    default:
-      return { ...module, title };
+      return {
+        ...module,
+        title,
+        items: module.items.map((partner) => ({
+          ...partner,
+          name: pick(lang, partner.name, partner.nameZh),
+        })),
+      };
   }
 }
 
@@ -83,7 +89,7 @@ export function localizedProjectTags(project: HomeProject, lang: Lang): string[]
 }
 
 /** Preferred project-topic order for filters; unlisted tags fall back to A→Z. */
-const PROJECT_TAG_ORDER = ["Computer Use", "AIGC", "Benchmark"];
+const PROJECT_TAG_ORDER = ["Visual Generation", "Computer Use", "Benchmark"];
 
 export function sortProjectTags(tags: string[]): string[] {
   return [...tags].sort((a, b) => {

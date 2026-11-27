@@ -69,9 +69,9 @@ items:
       self-calibration navigation problem.
     descZh: 面向视频扩散模型加速的即插即用、免离线校准特征缓存框架（ICML 2026），将去噪特征复用建模为双状态自校准导航问题。
     tags:
-      - AIGC
+      - Visual Generation
     tagsZh:
-      - AIGC
+      - 视觉生成
     links:
       - label: GitHub
         href: https://github.com/HelloZicky/NaviCache
@@ -94,10 +94,10 @@ items:
       benchmark (UnicBench) for spatial and knowledge-grounded visual editing (CVPR 2026).
     descZh: 千万级可推理图像编辑数据集、统一双任务质检模型（Qwen-Verify）与空间及知识推理编辑评测基准（CVPR 2026）。
     tags:
-      - AIGC
+      - Visual Generation
       - Benchmark
     tagsZh:
-      - AIGC
+      - 视觉生成
       - 基准测试
     links:
       - label: GitHub
@@ -178,9 +178,9 @@ items:
       generation runs.
     descZh: 开源的 AI 视频制作助手，可将通用智能体转化为专业的视频制作专家：在进入高成本的生成环节之前，依次完成需求澄清、方案确认、素材生成、合成与审校。
     tags:
-      - AIGC
+      - Visual Generation
     tagsZh:
-      - AIGC
+      - 视觉生成
     links:
       - label: GitHub
         href: https://github.com/video-production-buddy/video-production-buddy
@@ -227,9 +227,9 @@ items:
       article — each generated end-to-end and ready to share.
     descZh: 把一篇学术论文 PDF 端到端转成幻灯片、会议海报、项目主页、小红书帖子或公众号推文的 agent 技能包，产出即可直接发布。
     tags:
-      - AIGC
+      - Visual Generation
     tagsZh:
-      - AIGC
+      - 视觉生成
     links:
       - label: GitHub
         href: https://github.com/QuZhan51496/paper2anything

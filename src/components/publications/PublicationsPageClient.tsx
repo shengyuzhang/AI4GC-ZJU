@@ -16,16 +16,18 @@ const BEFORE = "before";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const TOPIC_ORDER = [
-  "Device-Cloud & Collaboration",
+  "Visual & Multimodal Generation",
   "Multimodal Agents & GUI",
-  "Efficient Generation & KV Cache",
+  "Efficient Inference & KV Cache",
+  "Device-Cloud & Collaboration",
   "Multimodal Learning & Applications",
 ] as const;
 
 const TOPIC_LABELS_ZH: Record<string, string> = {
-  "Device-Cloud & Collaboration": "端云协同与高效微调",
+  "Visual & Multimodal Generation": "视觉与多模态生成",
   "Multimodal Agents & GUI": "多模态与终端智能体",
-  "Efficient Generation & KV Cache": "高效生成与 KV 缓存",
+  "Efficient Inference & KV Cache": "高效推理与 KV 缓存",
+  "Device-Cloud & Collaboration": "端云协同与高效微调",
   "Multimodal Learning & Applications": "多模态理解与应用",
 };
 

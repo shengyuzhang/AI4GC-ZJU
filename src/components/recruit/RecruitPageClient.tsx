@@ -55,9 +55,9 @@ export default function RecruitPageClient({ page, projects }: RecruitPageClientP
     <main>
       <ContentSection className="section-page-body">
         <header className="recruit-head">
-          <p className="recruit-eyebrow">{pick(lang, "Open projects", "开放项目")}</p>
+          <p className="recruit-eyebrow">{pick(lang, "Join Us", "加入我们")}</p>
           <h1 className="recruit-title">
-            {pick(lang, "Pick the project you want to build", "挑一个你想做的项目")}
+            {pick(lang, "Research Internships & Openings", "科研实习与招生招募")}
           </h1>
           {page.intro ? (
             <p className="recruit-intro">{pick(lang, page.intro, page.introZh)}</p>
@@ -85,6 +85,45 @@ export default function RecruitPageClient({ page, projects }: RecruitPageClientP
           ) : null}
         </header>
 
+        {page.primaryChannel ? (
+          <section
+            className="recruit-channel-card"
+            aria-label={pick(lang, "RedNote recruiting channel", "小红书课题招募入口")}
+          >
+            <div className="recruit-channel-card__body">
+              <p className="recruit-channel-card__kicker">
+                {pick(lang, "RedNote (Xiaohongshu) · Project Calls", "小红书官方账号 · 课题不定期招新")}
+              </p>
+              <h2 className="recruit-channel-card__title">
+                {pick(
+                  lang,
+                  "Check our RedNote channel first for the latest intern project openings",
+                  "实验室会在小红书不定期发布最新课题的实习生招募，欢迎先前往关注了解",
+                )}
+              </h2>
+              <p className="recruit-channel-card__desc">
+                {pick(
+                  lang,
+                  "Specific project briefs, mentor directions, and immediate openings are posted on our RedNote feed as new topics kick off. Postdoctoral, Ph.D., Master's, and general internship applications can also be submitted through our recruiting form.",
+                  "有新课题启动或急需科研实习同学协助时，我们会第一时间在实验室小红书发布具体要求与研究方向；如需申请博士后、博士/硕士招生或提交通用实习简历，也可同时填写飞书招募表单。",
+                )}
+              </p>
+            </div>
+            <div className="recruit-channel-card__actions">
+              <a
+                href={page.primaryChannel.href}
+                className="recruit-btn recruit-btn--rednote"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {pick(lang, page.primaryChannel.label, page.primaryChannel.labelZh)}
+                <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+              <LinkChip link={page.apply} />
+            </div>
+          </section>
+        ) : null}
+
         {filtered.length > 0 ? (
           <ul className="recruit-projects">
             {filtered.map((project) => (
@@ -98,31 +137,17 @@ export default function RecruitPageClient({ page, projects }: RecruitPageClientP
               </li>
             ))}
           </ul>
-        ) : projects.length === 0 ? (
+        ) : projects.length > 0 ? (
+          <p className="recruit-empty">
+            {pick(lang, "No projects match this filter.", "没有符合该筛选条件的项目。")}
+          </p>
+        ) : !page.primaryChannel ? (
           <div className="recruit-empty-card">
-            <p className="recruit-empty-card__title">
-              {pick(
-                lang,
-                "PhD-led project postings are currently being updated",
-                "博士生专项课题招募列表正在更新中",
-              )}
-            </p>
-            <p className="recruit-empty-card__desc">
-              {pick(
-                lang,
-                "Applications for Postdoctoral Researchers, Ph.D. / Master's admissions, and Research Internships remain open year-round via the lab recruiting form.",
-                "实验室常年招收博士后、博士研究生、硕士研究生及科研实习生。即使当前暂无专项课题挂出，也欢迎直接填写统一招募表单与我们联系。",
-              )}
-            </p>
             <div className="site-link-chip-list">
               <LinkChip link={page.apply} />
             </div>
           </div>
-        ) : (
-          <p className="recruit-empty">
-            {pick(lang, "No projects match this filter.", "没有符合该筛选条件的项目。")}
-          </p>
-        )}
+        ) : null}
       </ContentSection>
     </main>
   );

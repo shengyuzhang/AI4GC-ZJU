@@ -156,10 +156,6 @@ export default async function RootLayout({
             <Navbar
               name={site.name}
               logo={site.logo}
-              logoMark={site.logoMark}
-              schoolLogo={site.schoolLogo}
-              schoolName={site.schoolName}
-              schoolHref={site.schoolHref}
               nav={site.nav}
             />
           ) : null}
