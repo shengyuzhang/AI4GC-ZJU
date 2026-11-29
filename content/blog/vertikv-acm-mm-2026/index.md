@@ -2,6 +2,8 @@
 title: 'VertiKV: Vertical-Integrity KV Cache Compression for Efficient Multimodal Long-Context Inference'
 date: Jul 2026
 authorId: yufan-xiong-2025
+cover: framework.png
+coverAlt: VertiKV structured KV-cache compression framework
 desc: >-
   VertiKV preserves cross-layer token-refinement paths with vertically aligned
   eviction and top-down information enhancement, enabling efficient multimodal

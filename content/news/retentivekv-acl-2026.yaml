@@ -13,13 +13,16 @@ image: /blog-assets/retentivekv-acl-2026/overall.png
 imageAlt: RetentiveKV framework overview
 links:
   - label: Blog
+    labelZh: 博客
     href: /blog/retentivekv-acl-2026
   - label: Paper
+    labelZh: 论文
     href: https://arxiv.org/abs/2605.04075
     external: true
   - label: GitHub
     href: https://github.com/illyasvia/RetentiveKV
     external: true
-  - label: 小红书
+  - label: RedNote
+    labelZh: 小红书
     href: https://www.xiaohongshu.com/discovery/item/69e05c41000000002202709e
     external: true

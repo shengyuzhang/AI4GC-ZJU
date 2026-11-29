@@ -3,7 +3,7 @@ startDate: 2026
 name: Yunpeng Bao
 photo: yunpengbao.jpg
 bio: >-
-  Incoming master's student working on CLI agents and agentic systems that
+  Master's student working on CLI agents and agentic systems that
   interact with command-line environments.
 tags:
   - CLI Agents

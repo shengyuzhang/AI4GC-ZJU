@@ -23,15 +23,16 @@ export async function GET(_request: Request, { params }: RouteParams) {
     return new NextResponse("Not found", { status: 404 });
   }
 
+  if (segments.some((seg) => !seg || seg === "." || seg === ".." || seg.includes(".."))) {
+    return new NextResponse("Not found", { status: 404 });
+  }
+
   const [postFolder, ...fileParts] = segments;
   if (fileParts.length === 0) {
     return new NextResponse("Not found", { status: 404 });
   }
 
   const fileName = fileParts.join("/");
-  if (fileName.includes("..")) {
-    return new NextResponse("Not found", { status: 404 });
-  }
 
   const ext = path.extname(fileName).toLowerCase();
   const contentType = MIME_TYPES[ext];
@@ -44,7 +45,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
   const resolved = path.resolve(filePath);
   const resolvedPostDir = path.resolve(postDir);
 
-  if (!resolved.startsWith(resolvedPostDir)) {
+  if (!resolved.startsWith(`${resolvedPostDir}${path.sep}`)) {
     return new NextResponse("Not found", { status: 404 });
   }
 
@@ -57,7 +58,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
   return new NextResponse(buffer, {
     headers: {
       "Content-Type": contentType,
-      "Cache-Control": "public, max-age=3600, immutable",
+      "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
     },
   });
 }

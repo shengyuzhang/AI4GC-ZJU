@@ -2,28 +2,33 @@ type: partners
 title: Collaborators & Partners
 titleZh: 合作伙伴
 items:
-  - id: ant-group
-    kind: company
-    name: Ant Group
-    logo: ant-group.svg
-    href: https://www.antgroup.com
-  - id: alibaba
-    kind: company
-    name: Alibaba
-    logo: alibaba.svg
-    href: https://www.alibabagroup.com
-  - id: xiaomi
-    kind: company
-    name: Xiaomi
-    logo: xiaomi.svg
-    href: https://www.mi.com
-  - id: tencent
-    kind: company
-    name: Tencent
-    logo: tencent.svg
-    href: https://www.tencent.com
   - id: huawei
     kind: company
     name: Huawei
+    nameZh: 华为
     logo: huawei.svg
     href: https://www.huawei.com
+  - id: alibaba
+    kind: company
+    name: Alibaba
+    nameZh: 阿里巴巴
+    logo: alibaba.svg
+    href: https://www.alibabagroup.com
+  - id: tencent
+    kind: company
+    name: Tencent
+    nameZh: 腾讯
+    logo: tencent.svg
+    href: https://www.tencent.com
+  - id: ant-group
+    kind: company
+    name: Ant Group
+    nameZh: 蚂蚁集团
+    logo: ant-group.svg
+    href: https://www.antgroup.com
+  - id: xiaomi
+    kind: company
+    name: Xiaomi
+    nameZh: 小米
+    logo: xiaomi.svg
+    href: https://www.mi.com

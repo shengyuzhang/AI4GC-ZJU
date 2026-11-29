@@ -1,11 +1,15 @@
 ---
 startDate: 2022
+endDate: 2025
+degree: M.S.
+degreeZh: 硕士毕业生
 name: "Zihao Tang"
 photo: photo.jpg
 bio: >-
   Graduated Master student from AI4GC Lab, Zhejiang University. His research focuses on LLM Agents, AI Memory, and Agentic RL.
+placement: Microsoft
+placementZh: 微软（Microsoft）
 tags:
-  - Now @ Microsoft
   - LLM Agents
   - AI Memory
   - Agentic RL

@@ -2,6 +2,8 @@
 title: 'EcoAgent: A Closed-Loop Device-Cloud Multi-Agent Framework for Mobile Automation'
 date: Jan 2026
 authorId: biao-yi-2025-12551023
+cover: ecoagent-workflow.webp
+coverAlt: EcoAgent device-cloud collaborative workflow
 links:
   - kind: paper
     href: https://arxiv.org/abs/2505.05440

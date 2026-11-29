@@ -18,16 +18,20 @@ image: /blog-assets/graph2eval-cvpr-2026/graph2eval.webp
 imageAlt: Graph2Eval knowledge-graph task generation overview
 links:
   - label: Blog
+    labelZh: 博客
     href: /blog/graph2eval-cvpr-2026
   - label: Paper
-    href: http://arxiv.org/abs/2510.00507
+    labelZh: 论文
+    href: https://arxiv.org/abs/2510.00507
     external: true
   - label: GitHub
     href: https://github.com/YurunChen/Graph2Eval
     external: true
-  - label: 小红书
+  - label: RedNote
+    labelZh: 小红书
     href: https://www.xiaohongshu.com/explore/69df07650000000023016d86
     external: true
-  - label: 公众号
+  - label: WeChat
+    labelZh: 微信公众号
     href: https://mp.weixin.qq.com/s/9oeXMdY4ReexVJ0LrmgXFQ
     external: true

@@ -2,6 +2,8 @@
 title: 'Graph2Eval: Automatic Agent Task Generation via Knowledge Graphs'
 date: Feb 2026
 authorId: yurun-chen-2025-12551024
+cover: graph2eval.webp
+coverAlt: Graph2Eval knowledge-graph task generation overview
 links:
   - kind: paper
     href: https://arxiv.org/abs/2510.00507

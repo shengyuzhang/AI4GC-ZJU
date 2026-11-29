@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import CopyBibtexButton from "@/components/site/CopyBibtexButton";
 import LinkChip from "@/components/site/LinkChip";
 import { normalizeAuthorName } from "@/lib/content/slug";
+import { pick, useLang } from "@/lib/i18n/language-context";
 import { getVenueBadge, parsePublicationVenue } from "@/lib/publications-utils";
 import type { GitHubStarsMap } from "@/lib/github-stars";
 import type { PublicationItem } from "@/types/lab";
@@ -17,9 +20,11 @@ type PublicationEntryProps = {
 function PublicationAuthors({
   pub,
   authorLinks,
+  correspondingLabel,
 }: {
   pub: PublicationItem;
   authorLinks?: Record<string, string>;
+  correspondingLabel: string;
 }) {
   if (pub.authorList.length === 0) {
     return <>{pub.authors}</>;
@@ -46,8 +51,8 @@ function PublicationAuthors({
             {isCorresponding ? (
               <sup
                 className="publication-entry__corresponding"
-                title="Corresponding author"
-                aria-label="Corresponding author"
+                title={correspondingLabel}
+                aria-label={correspondingLabel}
               >
                 ✉
               </sup>
@@ -59,14 +64,43 @@ function PublicationAuthors({
   );
 }
 
+function PublicationTitleHeading({ pub }: { pub: PublicationItem }) {
+  const titleHref = pub.href ?? pub.blogHref;
+  if (!titleHref) {
+    return <h3 className="publication-entry__title">{pub.title}</h3>;
+  }
+
+  const isExternal = /^https?:\/\//i.test(titleHref);
+  return (
+    <h3 className="publication-entry__title">
+      {isExternal ? (
+        <a
+          href={titleHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="site-link site-link--title"
+        >
+          {pub.title}
+        </a>
+      ) : (
+        <Link href={titleHref} className="site-link site-link--title">
+          {pub.title}
+        </Link>
+      )}
+    </h3>
+  );
+}
+
 export default function PublicationEntry({
   pub,
   githubStars,
   variant = "default",
   authorLinks,
 }: PublicationEntryProps) {
+  const { lang } = useLang();
   const badge = pub.honor ?? getVenueBadge(pub.venue);
   const parsedVenue = parsePublicationVenue(pub.venue);
+  const correspondingLabel = pick(lang, "Corresponding author", "通讯作者");
 
   if (variant === "profile") {
     const honor = pub.honor ?? parsedVenue.honor;
@@ -93,15 +127,24 @@ export default function PublicationEntry({
         </div>
 
         <div className="publication-entry__content">
-          <h3 className="publication-entry__title">{pub.title}</h3>
+          <PublicationTitleHeading pub={pub} />
           <p className="publication-entry__authors">
-            <PublicationAuthors pub={pub} authorLinks={authorLinks} />
+            <PublicationAuthors
+              pub={pub}
+              authorLinks={authorLinks}
+              correspondingLabel={correspondingLabel}
+            />
           </p>
-          {pub.links.length > 0 ? (
-            <div className="publication-entry__links site-link-chip-list">
-              {pub.links.map((link) => (
-                <LinkChip key={`${pub.id}-${link.label}-${link.href}`} link={link} githubStars={githubStars} />
-              ))}
+          {pub.links.length > 0 || pub.bibtex ? (
+            <div className="publication-entry__actions">
+              {pub.links.length > 0 ? (
+                <div className="publication-entry__links site-link-chip-list">
+                  {pub.links.map((link) => (
+                    <LinkChip key={`${pub.id}-${link.label}-${link.href}`} link={link} githubStars={githubStars} />
+                  ))}
+                </div>
+              ) : null}
+              {pub.bibtex ? <CopyBibtexButton bibtex={pub.bibtex} /> : null}
             </div>
           ) : null}
         </div>
@@ -112,13 +155,17 @@ export default function PublicationEntry({
   return (
     <article id={pub.id} className="publication-entry">
       <div className="publication-entry__header">
-        <p className="publication-entry__title">{pub.title}</p>
+        <PublicationTitleHeading pub={pub} />
         {badge ? (
           <span className="publication-entry__badge publication-entry__badge--honor">{badge}</span>
         ) : null}
       </div>
       <p className="publication-entry__authors">
-        <PublicationAuthors pub={pub} authorLinks={authorLinks} />
+        <PublicationAuthors
+          pub={pub}
+          authorLinks={authorLinks}
+          correspondingLabel={correspondingLabel}
+        />
       </p>
       <p className="publication-entry__venue">{pub.venue}</p>
       <div className="publication-entry__actions">

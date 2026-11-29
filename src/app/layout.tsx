@@ -45,8 +45,11 @@ export function generateMetadata(): Metadata {
     },
     description: site.description,
     icons: {
-      icon: site.favicon,
-      apple: site.logo,
+      icon: [
+        { url: site.favicon, type: site.favicon.endsWith(".svg") ? "image/svg+xml" : "image/png" },
+        { url: "/content-assets/site/favicon.png", sizes: "64x64", type: "image/png" },
+      ],
+      apple: site.appleTouchIcon ?? "/content-assets/site/apple-touch-icon.png",
     },
     appleWebApp: {
       capable: true,
@@ -84,7 +87,7 @@ export function generateMetadata(): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#343f87",
+  themeColor: "#043C78",
 };
 
 export default async function RootLayout({
@@ -98,15 +101,35 @@ export default async function RootLayout({
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ResearchOrganization",
     name: site.name,
+    alternateName: [
+      "Artificial Intelligence for Generative Computing Lab",
+      "生成计算实验室",
+    ],
     url: getSiteUrl(),
     logo: absoluteUrl(site.logo),
     description: site.description,
+    ...(site.footer.email ? { email: site.footer.email } : {}),
+    ...(site.footer.address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Room 207, Zetong Building, Yuquan Campus, Zhejiang University",
+            addressLocality: "Hangzhou",
+            addressRegion: "Zhejiang",
+            addressCountry: "CN",
+          },
+        }
+      : {}),
     parentOrganization: {
-      "@type": "CollegeOrUniversity",
-      name: site.schoolName,
-      url: site.schoolHref,
+      "@type": "EducationalOrganization",
+      name: site.footer.affiliation ?? site.schoolName,
+      parentOrganization: {
+        "@type": "CollegeOrUniversity",
+        name: site.schoolName,
+        url: site.schoolHref,
+      },
     },
   };
 
@@ -145,6 +168,7 @@ export default async function RootLayout({
           {!isAdminRoute ? (
             <SiteFooter
               name={site.name}
+              logo={site.logo}
               tagline={site.tagline}
               taglineZh={site.taglineZh}
               nav={site.nav}

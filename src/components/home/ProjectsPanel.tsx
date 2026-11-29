@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useMemo, useState, type ReactNode } from "react";
 import LinkChip from "@/components/site/LinkChip";
 import SegmentedControl from "@/components/site/SegmentedControl";
 import Tag from "@/components/site/Tag";
@@ -28,43 +29,8 @@ import type { GitHubStarsMap } from "@/lib/github-stars";
 import type { HomeProject } from "@/types/lab";
 
 const ALL_FILTER = "all";
-const PROJECT_GRID_MAX_ROWS = 3;
-
-const PROJECT_GRID_COLUMN_QUERIES = [
-  { query: "(min-width: 1280px)", columns: 4 },
-  { query: "(min-width: 1024px)", columns: 3 },
-  { query: "(min-width: 768px)", columns: 2 },
-] as const;
-
-function useProjectGridColumns(): number {
-  const [columns, setColumns] = useState(1);
-
-  useEffect(() => {
-    const mediaQueries = PROJECT_GRID_COLUMN_QUERIES.map(({ query, columns: cols }) => ({
-      mq: window.matchMedia(query),
-      columns: cols,
-    }));
-
-    function syncColumns() {
-      const match = mediaQueries.find(({ mq }) => mq.matches);
-      setColumns(match?.columns ?? 1);
-    }
-
-    syncColumns();
-
-    for (const { mq } of mediaQueries) {
-      mq.addEventListener("change", syncColumns);
-    }
-
-    return () => {
-      for (const { mq } of mediaQueries) {
-        mq.removeEventListener("change", syncColumns);
-      }
-    };
-  }, []);
-
-  return columns;
-}
+// Fixed page size (divisible by 1, 2, 3, and 4 columns) prevents SSR→hydration CLS jumps.
+const PROJECT_PAGE_SIZE = 12;
 
 type ProjectsPanelProps = {
   projects: HomeProject[];
@@ -85,6 +51,41 @@ type ProjectCardProps = {
   project: HomeProject;
   githubStars: GitHubStarsMap;
 };
+
+function ProjectPrimaryLink({
+  href,
+  className,
+  ariaLabel,
+  children,
+}: {
+  href?: string;
+  className?: string;
+  ariaLabel?: string;
+  children: ReactNode;
+}) {
+  if (!href) {
+    return <>{children}</>;
+  }
+  const external = /^https?:\/\//i.test(href);
+  if (external) {
+    return (
+      <a
+        href={href}
+        className={className}
+        aria-label={ariaLabel}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className} aria-label={ariaLabel}>
+      {children}
+    </Link>
+  );
+}
 
 function ProjectCardVisual({ project }: { project: HomeProject }) {
   const [failed, setFailed] = useState(false);
@@ -120,13 +121,24 @@ function ProjectCardVisual({ project }: { project: HomeProject }) {
 function ProjectCard({ project, githubStars }: ProjectCardProps) {
   const { lang } = useLang();
   const englishTags = project.tags ?? [];
+  const primaryHref = project.links[0]?.href;
 
   return (
     <article className="project-card">
-      <ProjectCardVisual project={project} />
+      <ProjectPrimaryLink
+        href={primaryHref}
+        className="project-card__visual-link"
+        ariaLabel={primaryHref ? project.name : undefined}
+      >
+        <ProjectCardVisual project={project} />
+      </ProjectPrimaryLink>
       <div className="project-card__body">
         <div className="project-card__intro">
-          <h3 className="project-card__name">{project.name}</h3>
+          <h3 className="project-card__name">
+            <ProjectPrimaryLink href={primaryHref} className="site-link--title">
+              {project.name}
+            </ProjectPrimaryLink>
+          </h3>
           {project.period ? <p className="project-card__period">{project.period}</p> : null}
         </div>
         {project.desc ? <p className="project-card__desc">{project.desc}</p> : null}
@@ -156,7 +168,6 @@ function ProjectCard({ project, githubStars }: ProjectCardProps) {
 export default function ProjectsPanel({ projects, githubStars }: ProjectsPanelProps) {
   const { lang } = useLang();
   const reduceMotion = useReducedMotion();
-  const gridColumns = useProjectGridColumns();
   const tags = useMemo(() => collectTags(projects), [projects]);
   const [activeTag, setActiveTag] = useState<string>(ALL_FILTER);
   const [page, setPage] = useState(0);
@@ -183,14 +194,13 @@ export default function ProjectsPanel({ projects, githubStars }: ProjectsPanelPr
     return projects.filter((project) => (project.tags ?? []).includes(effectiveActiveTag));
   }, [effectiveActiveTag, projects]);
 
-  const pageSize = gridColumns * PROJECT_GRID_MAX_ROWS;
-  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECT_PAGE_SIZE));
   const pageIndex = Math.min(page, totalPages - 1);
 
   const visibleProjects = useMemo(() => {
-    const start = pageIndex * pageSize;
-    return filteredProjects.slice(start, start + pageSize);
-  }, [filteredProjects, pageIndex, pageSize]);
+    const start = pageIndex * PROJECT_PAGE_SIZE;
+    return filteredProjects.slice(start, start + PROJECT_PAGE_SIZE);
+  }, [filteredProjects, pageIndex]);
 
   const canGoPrevious = pageIndex > 0;
   const canGoNext = pageIndex < totalPages - 1;

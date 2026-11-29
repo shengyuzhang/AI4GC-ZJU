@@ -1,13 +1,13 @@
 # Chinese fields (titleZh / descZh / periodZh / tagsZh) are shown when the site language is 中文.
 # Keep tagsZh aligned 1:1 with tags so topic filtering stays consistent.
-# Order: append each new project at the BOTTOM. The site displays projects
-# newest-first (most recently added leads) on both the homepage and /projects.
+# Use `order` (ascending) to place flagship lab systems & benchmarks first.
 type: projects
 title: Projects
 titleZh: 研究项目
 items:
   - id: infigui-series
     name: InfiGUI Series
+    order: 1
     period: 2024–present
     periodZh: 2024 至今
     image: infigui-agent.svg
@@ -17,11 +17,11 @@ items:
       InfiGUIAgent — a multimodal generalist agent with native reasoning and reflection;
       InfiGUI-R1 — from reactive actors to deliberative reasoners via reinforcement learning;
       InfiGUI-G1 — stronger GUI grounding through adaptive exploration policy optimization.
-    descZh: 面向电脑操作的轻量级 GUI 智能体家族，迭代演进出三项工作：InfiGUIAgent 内建推理与反思机制，是具备通用能力的多模态智能体；InfiGUI-R1 借助强化学习，从被动执行迈向主动推理；InfiGUI-G1 则通过自适应探索的策略优化，显著提升界面定位精度。
+    descZh: 面向终端操作的轻量级 GUI 智能体家族，迭代演进出三项工作：InfiGUIAgent 内建推理与反思机制，是具备通用能力的多模态智能体；InfiGUI-R1 借助强化学习，从被动执行迈向主动推理；InfiGUI-G1 则通过自适应探索的策略优化，显著提升界面定位精度。
     tags:
       - Computer Use
     tagsZh:
-      - 电脑操作
+      - 终端智能体
     links:
       - label: InfiGUIAgent
         href: https://github.com/InfiXAI/InfiGUIAgent
@@ -29,8 +29,117 @@ items:
         href: https://github.com/InfiXAI/InfiGUI-R1
       - label: InfiGUI-G1
         href: https://github.com/InfiXAI/InfiGUI-G1
+
+  - id: ecoagent
+    name: EcoAgent
+    order: 2
+    period: 2025–present
+    periodZh: 2025 至今
+    image: ecoagent.webp
+    imageAlt: EcoAgent closed-loop device-cloud mobile agent architecture
+    desc: >-
+      An efficient closed-loop device-cloud collaborative multi-agent framework for
+      mobile automation (AAAI 2026), cutting MLLM token consumption by 96% and per-step
+      latency by nearly 4x via on-device verification and screenshot compression.
+    descZh: 面向移动端自动化的闭环端云协同多模态智能体框架（AAAI 2026），通过端侧校验与截图压缩在保持任务准确率的同时大幅降低云端 token 开销与单步时延。
+    tags:
+      - Computer Use
+    tagsZh:
+      - 终端智能体
+    links:
+      - label: GitHub
+        href: https://github.com/Yi-Biao/EcoAgent
+      - label: Paper
+        labelZh: 论文
+        href: https://arxiv.org/abs/2505.05440
+      - label: Blog
+        labelZh: 博客
+        href: /blog/ecoagent-aaai-2026
+
+  - id: navicache
+    name: NaviCache
+    order: 3
+    period: 2026–present
+    periodZh: 2026 至今
+    image: navicache.webp
+    imageAlt: NaviCache test-time self-calibration caching framework
+    desc: >-
+      A plug-and-play, calibration-free feature caching method for video diffusion
+      acceleration (ICML 2026), formulating denoising feature reuse as a dual-state
+      self-calibration navigation problem.
+    descZh: 面向视频扩散模型加速的即插即用、免离线校准特征缓存框架（ICML 2026），将去噪特征复用建模为双状态自校准导航问题。
+    tags:
+      - Visual Generation
+    tagsZh:
+      - 视觉生成
+    links:
+      - label: GitHub
+        href: https://github.com/HelloZicky/NaviCache
+      - label: Paper
+        labelZh: 论文
+        href: https://arxiv.org/abs/2606.26795
+      - label: Blog
+        labelZh: 博客
+        href: /blog/navicache-icml-2026
+
+  - id: unicedit-10m
+    name: UnicEdit-10M & UnicBench
+    order: 4
+    period: 2025–present
+    periodZh: 2025 至今
+    image: unicedit-10m.webp
+    imageAlt: UnicEdit-10M reasoning-enriched image editing dataset and benchmark
+    desc: >-
+      A 10M-scale dataset, unified dual-task verifier (Qwen-Verify), and reasoning-driven
+      benchmark (UnicBench) for spatial and knowledge-grounded visual editing (CVPR 2026).
+    descZh: 千万级可推理图像编辑数据集、统一双任务质检模型（Qwen-Verify）与空间及知识推理编辑评测基准（CVPR 2026）。
+    tags:
+      - Visual Generation
+      - Benchmark
+    tagsZh:
+      - 视觉生成
+      - 基准测试
+    links:
+      - label: GitHub
+        href: https://github.com/WeChatCV/UnicBench
+      - label: Project Page
+        labelZh: 项目主页
+        href: https://hongsexiaotanhua.github.io/UnicEdit-10M/
+      - label: Blog
+        labelZh: 博客
+        href: /blog/unicedit-cvpr-2026
+
+  - id: graph2eval
+    name: Graph2Eval
+    order: 5
+    period: 2025–present
+    periodZh: 2025 至今
+    image: graph2eval.webp
+    imageAlt: Graph2Eval knowledge-graph agent evaluation pipeline
+    desc: >-
+      An automatic agent task generation and evaluation framework (CVPR 2026) that
+      structures heterogeneous web pages and documents into knowledge graphs to stress-test
+      multimodal RAG and web agents.
+    descZh: 基于知识图谱的自动化智能体任务生成与评测框架（CVPR 2026），将异构文档与网页组织为知识图谱任务空间，系统评测多模态 RAG 与网页智能体。
+    tags:
+      - Computer Use
+      - Benchmark
+    tagsZh:
+      - 终端智能体
+      - 基准测试
+    links:
+      - label: GitHub
+        href: https://github.com/YurunChen/Graph2Eval
+      - label: Paper
+        labelZh: 论文
+        href: https://arxiv.org/abs/2510.00507
+      - label: Blog
+        labelZh: 博客
+        href: /blog/graph2eval-cvpr-2026
+
   - id: deskcraft
     name: DeskCraft
+    order: 6
     period: 2025–present
     periodZh: 2025 至今
     image: deskcraft.png
@@ -44,15 +153,18 @@ items:
       - Computer Use
       - Benchmark
     tagsZh:
-      - 电脑操作
+      - 终端智能体
       - 基准测试
     links:
       - label: GitHub
         href: https://github.com/mrwwk/DeskCraft
       - label: Paper
+        labelZh: 论文
         href: https://arxiv.org/abs/2606.03103
+
   - id: video-production-buddy
     name: Video Production Buddy
+    order: 7
     period: 2026–present
     periodZh: 2026 至今
     image: video-production-buddy.webp
@@ -66,16 +178,68 @@ items:
       generation runs.
     descZh: 开源的 AI 视频制作助手，可将通用智能体转化为专业的视频制作专家：在进入高成本的生成环节之前，依次完成需求澄清、方案确认、素材生成、合成与审校。
     tags:
-      - AIGC
+      - Visual Generation
     tagsZh:
-      - AIGC
+      - 视觉生成
     links:
       - label: GitHub
         href: https://github.com/video-production-buddy/video-production-buddy
       - label: Project Page
+        labelZh: 项目主页
         href: https://video-production-buddy.github.io
+
+  - id: gui-anything
+    name: GUI-Anything
+    order: 8
+    period: 2026–present
+    periodZh: 2026 至今
+    image: gui-anything.png
+    imageAlt: GUI-Anything sidecar observer for long Claude Code sessions
+    desc: >-
+      A sidecar Flow Observer for long Claude Code sessions. Claude Code stays
+      native in the left pane while the right pane maps session streams into
+      timelines, flowcharts, summaries, and reusable local wiki memory.
+    descZh: >-
+      面向长 Claude Code 会话的 sidecar Flow Observer：左侧保持原生 Claude Code
+      工作流，右侧把 session 流整理成时间线、流程图、摘要与可复用的本地 wiki
+      记忆。
+    tags:
+      - Computer Use
+    tagsZh:
+      - 终端智能体
+    links:
+      - label: GitHub
+        href: https://github.com/YurunChen/GUI-Anything
+      - label: Project Page
+        labelZh: 项目主页
+        href: https://yurunchen.github.io/GUI-Anything/
+
+  - id: paper2anything
+    name: paper2anything
+    order: 9
+    period: 2026–present
+    periodZh: 2026 至今
+    image: paper2anything.webp
+    imageAlt: paper2anything — one paper PDF turned into slides, a poster, a webpage, and social-media covers
+    desc: >-
+      An agent skills pack that turns an academic paper PDF into a presentation
+      deck, conference poster, project homepage, Xiaohongshu post, or WeChat
+      article — each generated end-to-end and ready to share.
+    descZh: 把一篇学术论文 PDF 端到端转成幻灯片、会议海报、项目主页、小红书帖子或公众号推文的 agent 技能包，产出即可直接发布。
+    tags:
+      - Visual Generation
+    tagsZh:
+      - 视觉生成
+    links:
+      - label: GitHub
+        href: https://github.com/QuZhan51496/paper2anything
+      - label: Project Page
+        labelZh: 项目主页
+        href: https://quzhan51496.github.io/paper2anything/
+
   - id: repo-docs-skills
     name: Repo-Docs
+    order: 10
     period: 2026–present
     periodZh: 2026 至今
     image: repo-docs-skills.png
@@ -92,75 +256,7 @@ items:
     tags:
       - Computer Use
     tagsZh:
-      - 电脑操作
+      - 终端智能体
     links:
       - label: GitHub
         href: https://github.com/YurunChen/repo-docs-skills
-      - label: README
-        href: https://github.com/YurunChen/repo-docs-skills#readme
-  - id: paper2anything
-    name: paper2anything
-    period: 2026–present
-    periodZh: 2026 至今
-    image: paper2anything.webp
-    imageAlt: paper2anything — one paper PDF turned into slides, a poster, a webpage, and social-media covers
-    desc: >-
-      An agent skills pack that turns an academic paper PDF into a presentation
-      deck, conference poster, project homepage, Xiaohongshu post, or WeChat
-      article — each generated end-to-end and ready to share.
-    descZh: 把一篇学术论文 PDF 端到端转成幻灯片、会议海报、项目主页、小红书帖子或公众号推文的 agent 技能包，产出即可直接发布。
-    tags:
-      - AIGC
-    tagsZh:
-      - AIGC
-    links:
-      - label: GitHub
-        href: https://github.com/QuZhan51496/paper2anything
-      - label: Project Page
-        href: https://quzhan51496.github.io/paper2anything/
-  - id: gui-anything
-    name: GUI-Anything
-    period: 2026–present
-    periodZh: 2026 至今
-    image: gui-anything.png
-    imageAlt: GUI-Anything sidecar observer for long Claude Code sessions
-    desc: >-
-      A sidecar Flow Observer for long Claude Code sessions. Claude Code stays
-      native in the left pane while the right pane maps session streams into
-      timelines, flowcharts, summaries, and reusable local wiki memory.
-    descZh: >-
-      面向长 Claude Code 会话的 sidecar Flow Observer：左侧保持原生 Claude Code
-      工作流，右侧把 session 流整理成时间线、流程图、摘要与可复用的本地 wiki
-      记忆。
-    tags:
-      - Computer Use
-    tagsZh:
-      - 电脑操作
-    links:
-      - label: GitHub
-        href: https://github.com/YurunChen/GUI-Anything
-      - label: Project Page
-        href: https://yurunchen.github.io/GUI-Anything/
-  - id: agentic-visual-generation-survey
-    name: "Agentic Visual Generation: A Survey"
-    period: 2026–present
-    periodZh: 2026 至今
-    image: agentic-visual-generation-survey.jpg
-    imageAlt: Agentic visual generation architecture with planning, tools, memory, perception, action, and self-improvement
-    imageFit: contain
-    desc: >-
-      A public survey on agentic visual generation, with the full manuscript
-      hosted on Preprints and the source repository kept in sync with the lab
-      website.
-    descZh: >-
-      公开发布的 agentic visual generation 综述，完整论文已在 Preprints
-      发布，源仓库与实验室网站保持同步。
-    tags:
-      - AIGC
-    tagsZh:
-      - AIGC
-    links:
-      - label: Preprints
-        href: https://www.preprints.org/manuscript/202609.0173/v1
-      - label: GitHub
-        href: https://github.com/xzhxjc/Agentic-Visual-Generation-A-Survey

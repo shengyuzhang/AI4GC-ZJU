@@ -1,13 +1,17 @@
 ---
 startDate: 2023
+endDate: 2026
+degree: M.S.
+degreeZh: 硕士毕业生
 name: "Kunxi Li"
 photo: photo.jpg
 bio: >-
   Graduated Master student from AI4GC Lab, Zhejiang University.
   His research focuses on efficient multimodal large language models,
   long-context inference and KV Cache optimization.
+placement: Ph.D. Student, Zhejiang University
+placementZh: 浙江大学 博士在读
 tags:
-  - Now @ ZJU PhD Program
   - MLLM
   - Efficient AI
   - KV Cache Optimization
@@ -17,7 +21,7 @@ links:
   - label: Homepage
     href: https://fantasylii.github.io/
   - label: Google Scholar
-    href: https://scholar.google.com/citations?user=ws7ZrM8AAAAJ&hl
+    href: https://scholar.google.com/citations?user=ws7ZrM8AAAAJ
   - label: DBLP
     href: https://dblp.org/pid/325/1716.html
 ---

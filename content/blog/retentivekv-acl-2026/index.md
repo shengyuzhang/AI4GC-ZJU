@@ -2,6 +2,8 @@
 title: 'RetentiveKV: State-Space Memory for Uncertainty-Aware Multimodal KV Cache Eviction'
 date: Jun 2026
 authorId: sihao-liu-2024-22451056
+cover: overall.png
+coverAlt: RetentiveKV state-space memory framework overview
 desc: >-
   RetentiveKV reformulates KV cache eviction from discrete context truncation to
   continuous memory evolution using entropy-driven State Space Models, achieving

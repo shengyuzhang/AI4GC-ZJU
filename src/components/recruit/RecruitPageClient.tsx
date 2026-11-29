@@ -4,8 +4,9 @@ import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, Clock, Hourglass, MapPin, type LucideIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import ContentSection from "@/components/layout/ContentSection";
+import LinkChip from "@/components/site/LinkChip";
 import MemberAvatar from "@/components/site/MemberAvatar";
-import { newsDateTimeAttr } from "@/lib/content/date";
+import { formatDisplayDate, newsDateTimeAttr } from "@/lib/content/date";
 import { pick, useLang, type Lang } from "@/lib/i18n/language-context";
 import { cn } from "@/lib/utils";
 import type { RecruitPage, RecruitProject } from "@/types/lab";
@@ -54,9 +55,9 @@ export default function RecruitPageClient({ page, projects }: RecruitPageClientP
     <main>
       <ContentSection className="section-page-body">
         <header className="recruit-head">
-          <p className="recruit-eyebrow">{pick(lang, "Open projects", "开放项目")}</p>
+          <p className="recruit-eyebrow">{pick(lang, "Join Us", "加入我们")}</p>
           <h1 className="recruit-title">
-            {pick(lang, "Pick the project you want to build", "挑一个你想做的项目")}
+            {pick(lang, "Research Internships & Openings", "科研实习与招生招募")}
           </h1>
           {page.intro ? (
             <p className="recruit-intro">{pick(lang, page.intro, page.introZh)}</p>
@@ -84,6 +85,45 @@ export default function RecruitPageClient({ page, projects }: RecruitPageClientP
           ) : null}
         </header>
 
+        {page.primaryChannel ? (
+          <section
+            className="recruit-channel-card"
+            aria-label={pick(lang, "RedNote recruiting channel", "小红书课题招募入口")}
+          >
+            <div className="recruit-channel-card__body">
+              <p className="recruit-channel-card__kicker">
+                {pick(lang, "RedNote (Xiaohongshu) · Project Calls", "小红书官方账号 · 课题不定期招新")}
+              </p>
+              <h2 className="recruit-channel-card__title">
+                {pick(
+                  lang,
+                  "Check our RedNote channel first for the latest intern project openings",
+                  "实验室会在小红书不定期发布最新课题的实习生招募，欢迎先前往关注了解",
+                )}
+              </h2>
+              <p className="recruit-channel-card__desc">
+                {pick(
+                  lang,
+                  "Specific project briefs, mentor directions, and immediate openings are posted on our RedNote feed as new topics kick off. Postdoctoral, Ph.D., Master's, and general internship applications can also be submitted through our recruiting form.",
+                  "有新课题启动或急需科研实习同学协助时，我们会第一时间在实验室小红书发布具体要求与研究方向；如需申请博士后、博士/硕士招生或提交通用实习简历，也可同时填写飞书招募表单。",
+                )}
+              </p>
+            </div>
+            <div className="recruit-channel-card__actions">
+              <a
+                href={page.primaryChannel.href}
+                className="recruit-btn recruit-btn--rednote"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {pick(lang, page.primaryChannel.label, page.primaryChannel.labelZh)}
+                <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+              <LinkChip link={page.apply} />
+            </div>
+          </section>
+        ) : null}
+
         {filtered.length > 0 ? (
           <ul className="recruit-projects">
             {filtered.map((project) => (
@@ -97,13 +137,17 @@ export default function RecruitPageClient({ page, projects }: RecruitPageClientP
               </li>
             ))}
           </ul>
-        ) : (
+        ) : projects.length > 0 ? (
           <p className="recruit-empty">
-            {projects.length === 0
-              ? pick(lang, "No open projects at the moment.", "目前暂无开放项目。")
-              : pick(lang, "No projects match this filter.", "没有符合该筛选条件的项目。")}
+            {pick(lang, "No projects match this filter.", "没有符合该筛选条件的项目。")}
           </p>
-        )}
+        ) : !page.primaryChannel ? (
+          <div className="recruit-empty-card">
+            <div className="site-link-chip-list">
+              <LinkChip link={page.apply} />
+            </div>
+          </div>
+        ) : null}
       </ContentSection>
     </main>
   );
@@ -153,7 +197,7 @@ function RecruitProjectCard({ project, lang, applyHref, applyLabel }: RecruitPro
             #{project.id}
           </code>
           <time className="recruit-card__date" dateTime={newsDateTimeAttr(project.postedAt)}>
-            {project.postedAt}
+            {formatDisplayDate(project.postedAt, lang)}
           </time>
         </span>
       </div>
@@ -188,7 +232,7 @@ function RecruitProjectCard({ project, lang, applyHref, applyLabel }: RecruitPro
             <>
               <MemberAvatar src={mentor.photo} name={mentor.name} size="sm" className="recruit-mentor__avatar" />
               <span className="recruit-mentor__text">
-                <span className="recruit-mentor__role">{pick(lang, "PhD mentor", "博士生导师")}</span>
+                <span className="recruit-mentor__role">{pick(lang, "PhD mentor", "带队博士生")}</span>
                 <span className="recruit-mentor__name">{mentor.name}</span>
               </span>
             </>
@@ -252,7 +296,7 @@ function RecruitProjectCard({ project, lang, applyHref, applyLabel }: RecruitPro
             className="recruit-btn"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${applyLabel} — ${project.title}`}
+            aria-label={`${applyLabel} — ${pick(lang, project.title, project.titleZh)}`}
           >
             {pick(lang, "Apply", "申请")}
             <ArrowUpRight aria-hidden="true" size={15} />

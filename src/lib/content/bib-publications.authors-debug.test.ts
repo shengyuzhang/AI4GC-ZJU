@@ -59,4 +59,29 @@ describe("publications.bib author parsing", () => {
     expect(eco?.authors).toContain("Yurun Chen");
     expect(eco?.authors).toContain("Fan Wu");
   });
+
+  it("formats trailing others as et al. while keeping clean BibTeX", () => {
+    const parsed = parse(
+      "@inproceedings{y, author={Alice Smith and others}, title={InfiGUI-G1 and LLMs Study}, year={2026}, booktitle={ICLR}, keywords={Multimodal}, blog={foo}, selected={true}, github={https://github.com/a/b}, honor={Oral}}",
+      { sentenceCase: false },
+    );
+    const item = publicationFromBibEntry(parsed.entries[0]!);
+    expect(item.authorList).toEqual(["Alice Smith", "et al."]);
+    expect(item.authors).toBe("Alice Smith, et al.");
+    expect(item.selected).toBe(true);
+    expect(item.bibtex).not.toContain("keywords");
+    expect(item.bibtex).not.toContain("selected");
+    expect(item.bibtex).not.toContain("blog");
+    expect(item.bibtex).not.toContain("github");
+    expect(item.bibtex).toContain("{InfiGUI-G1}");
+    expect(item.bibtex).toContain("{LLMs}");
+  });
+
+  it("prefers official DOI over arXiv url for published venues", () => {
+    const parsed = parse(
+      "@inproceedings{z, title={T}, author={A B}, year={2025}, booktitle={ACM MM}, url={https://arxiv.org/abs/2502.13053}, doi={10.1145/3746027.3755646}}",
+    );
+    const item = publicationFromBibEntry(parsed.entries[0]!);
+    expect(item.href).toBe("https://doi.org/10.1145/3746027.3755646");
+  });
 });

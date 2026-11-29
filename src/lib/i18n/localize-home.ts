@@ -34,6 +34,7 @@ function localizeModule(module: HomeModule, lang: Lang): HomeModule {
           ...project,
           desc: pick(lang, project.desc, project.descZh),
           period: pick(lang, project.period, project.periodZh),
+          links: project.links.map((link) => localizeLink(link, lang)),
         })),
       };
     case "prose":
@@ -59,8 +60,14 @@ function localizeModule(module: HomeModule, lang: Lang): HomeModule {
         links: module.links.map((link) => localizeLink(link, lang)),
       };
     case "partners":
-    default:
-      return { ...module, title };
+      return {
+        ...module,
+        title,
+        items: module.items.map((partner) => ({
+          ...partner,
+          name: pick(lang, partner.name, partner.nameZh),
+        })),
+      };
   }
 }
 
@@ -82,7 +89,7 @@ export function localizedProjectTags(project: HomeProject, lang: Lang): string[]
 }
 
 /** Preferred project-topic order for filters; unlisted tags fall back to A→Z. */
-const PROJECT_TAG_ORDER = ["Computer Use", "AIGC", "Benchmark"];
+const PROJECT_TAG_ORDER = ["Visual Generation", "Computer Use", "Benchmark"];
 
 export function sortProjectTags(tags: string[]): string[] {
   return [...tags].sort((a, b) => {
@@ -121,6 +128,11 @@ export function localizeHome(home: HomeContent, lang: Lang): HomeContent {
       subtitle: pick(lang, home.hero.subtitle, home.hero.subtitleZh),
       kicker: pick(lang, home.hero.kicker, home.hero.kickerZh),
       actions: home.hero.actions.map((action) => localizeLink(action, lang)),
+      channels: home.hero.channels.map((channel) => ({
+        ...channel,
+        label: pick(lang, channel.label, channel.labelZh),
+        desc: pick(lang, channel.desc, channel.descZh),
+      })),
     },
     modules: home.modules.map((module) => localizeModule(module, lang)),
   };

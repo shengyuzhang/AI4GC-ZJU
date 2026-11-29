@@ -2,6 +2,8 @@
 title: 'CHORD: Customizing Hybrid-precision On-device Recommendation Models with Device-Cloud Collaboration'
 date: Oct 2025
 authorId: tianqi-liu-2025-22551275
+cover: chord-thumb.png
+coverAlt: CHORD hybrid-precision on-device recommendation overview
 links:
   - kind: paper
     href: https://dl.acm.org/doi/abs/10.1145/3746027.3755632

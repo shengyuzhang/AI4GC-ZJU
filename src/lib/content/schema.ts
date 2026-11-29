@@ -71,6 +71,7 @@ export const publicationItemSchema = z.object({
   correspondingAuthors: z.array(z.string()).default([]),
   venue: z.string(),
   honor: z.string().optional(),
+  selected: z.boolean().default(false),
   href: z.string().optional(),
   blogHref: z.string().optional(),
   topics: z.array(z.string()).default([]),
@@ -99,6 +100,7 @@ export const blogPostFrontmatterSchema = z.object({
         kind: z.enum(["paper", "code", "xiaohongshu", "wechat", "website"]),
         href: z.string().min(1),
         label: z.string().optional(),
+        labelZh: z.string().optional(),
       }),
     )
     .default([]),
@@ -141,6 +143,7 @@ export const blogPostSchema = blogPostFrontmatterSchema
           kind: z.enum(["paper", "code", "xiaohongshu", "wechat", "website"]),
           href: z.string(),
           label: z.string(),
+          labelZh: z.string().optional(),
         }),
       )
       .default([]),
@@ -149,13 +152,19 @@ export const blogPostSchema = blogPostFrontmatterSchema
 /** Shared team member frontmatter — PI and all groups use the same fields in *.md headers. */
 export const teamMemberFrontmatterSchema = z.object({
   name: z.string().min(1),
+  nameZh: z.string().optional(),
   /** Relative to member folder (e.g. photo.jpeg) or site path (/content-assets/...). Served at /team-assets/{group}/{folder}/... */
   photo: z.union([z.string(), z.null()]).optional().transform((value) => value ?? null),
   /** PI profile hero background image. Omit for default gradient. Same path rules as photo. */
   heroBackground: z.union([z.string(), z.null()]).optional().transform((value) => value ?? null),
   bio: z.string(),
+  bioZh: z.string().optional(),
   degree: z.string().optional(),
+  degreeZh: z.string().optional(),
   startDate: z.union([z.string(), z.number()]).optional(),
+  endDate: z.union([z.string(), z.number()]).optional(),
+  placement: z.string().optional(),
+  placementZh: z.string().optional(),
   order: z.number().optional(),
   /** When true, publish a profile page at /{member-folder}. Folder name is the canonical slug. */
   profile: z.boolean().optional(),
@@ -177,10 +186,15 @@ export const teamMemberFrontmatterSchema = z.object({
 export const teamMemberSchema = teamMemberFrontmatterSchema
   .pick({
     name: true,
+    nameZh: true,
     photo: true,
     heroBackground: true,
     bio: true,
+    bioZh: true,
     degree: true,
+    degreeZh: true,
+    placement: true,
+    placementZh: true,
     order: true,
     tags: true,
     email: true,
@@ -190,6 +204,7 @@ export const teamMemberSchema = teamMemberFrontmatterSchema
   .extend({
     id: z.string(),
     startDate: z.string().optional(),
+    endDate: z.string().optional(),
     profile: z.string().optional(),
   });
 
@@ -207,6 +222,7 @@ export const homeHighlightSchema = z.object({
 export const homeProjectSchema = z.object({
   id: z.string(),
   name: z.string(),
+  order: z.number().optional(),
   desc: z.string().optional(),
   descZh: z.string().optional(),
   period: z.string().optional(),
@@ -225,6 +241,7 @@ export const homePartnerSchema = z
   .object({
     id: z.string(),
     name: z.string(),
+    nameZh: z.string().optional(),
     kind: partnerKindSchema.optional(),
     logo: z.string().optional(),
     image: z.string().optional(),
@@ -254,7 +271,9 @@ export const homeHeroFeaturedNewsSchema = z.object({
 export const homeHeroChannelSchema = z
   .object({
     label: z.string().min(1),
+    labelZh: z.string().optional(),
     desc: z.string().min(1),
+    descZh: z.string().optional(),
     kind: z.enum(["link", "qr"]),
     href: z.string().url().optional(),
     qrImage: z.string().optional(),
@@ -378,6 +397,7 @@ export const homeContentSchema = z.object({
 
 export const pageHeroSchema = z.object({
   title: z.string(),
+  titleZh: z.string().optional(),
   kicker: z.string().optional(),
 });
 
@@ -392,6 +412,13 @@ export const sitePagesSchema = z.object({
 
 export const siteFooterSchema = z.object({
   credit: z.string().default(""),
+  creditZh: z.string().optional(),
+  affiliation: z.string().optional(),
+  affiliationZh: z.string().optional(),
+  address: z.string().optional(),
+  addressZh: z.string().optional(),
+  email: z.string().optional(),
+  copyrightYear: z.string().optional(),
   externalLinks: z.array(linkItemSchema).default([]),
 });
 
@@ -404,11 +431,13 @@ export const siteConfigSchema = z.object({
   url: z.string().default(""),
   /** When true, search engines may index the site (robots + page meta). Keep false until launch. */
   indexable: z.boolean().default(false),
-  logo: z.string().default("/content-assets/ai4gclab/AI4GC.png"),
+  logo: z.string().default("/content-assets/ai4gclab/ai4gc-lockup-qiushi.png"),
+  logoMark: z.string().optional(),
   schoolLogo: z.string().optional(),
   schoolName: z.string().default("Zhejiang University"),
   schoolHref: z.string().default("https://www.zju.edu.cn/english/"),
-  favicon: z.string().default("/content-assets/site/favicon.jpeg"),
+  favicon: z.string().default("/content-assets/site/favicon.svg"),
+  appleTouchIcon: z.string().optional(),
   scholarUrl: z.string().default(""),
   dblpUrl: z.string().default(""),
   dblpPid: z.string().default(""),
@@ -427,6 +456,7 @@ export const siteConfigSchema = z.object({
   }),
   team: z.object({
     openings: z.string().nullable().default(null),
+    openingsZh: z.string().nullable().optional(),
     openingsForm: linkItemSchema.nullable().optional(),
     sponsors: z.string().nullable().default(null),
   }),
@@ -435,6 +465,7 @@ export const siteConfigSchema = z.object({
 export const recruitPageSchema = z.object({
   intro: z.string().optional(),
   introZh: z.string().optional(),
+  primaryChannel: linkItemSchema.optional(),
   apply: linkItemSchema,
 });
 
@@ -453,7 +484,7 @@ export const recruitProjectSchema = z
     summaryZh: z.string().optional(),
     /** PhD mentor(s): member folder ids (e.g. `yurun-chen-2025-12551024`) or `{ name }`. */
     mentors: z.array(recruitMentorRefSchema).min(1),
-    status: z.enum(["open", "filled"]).default("open"),
+    status: z.enum(["open", "filled", "draft"]).default("open"),
     /** `Mon YYYY`, same format as news dates. */
     postedAt: z.string(),
     tags: z.array(z.string()).default([]),

@@ -3,9 +3,9 @@ import type { ReactElement } from "react";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-// Literal hex approximations of the site's oklch palette (Satori needs concrete colors).
+// Qiushi-blue aligned palette for Satori OG cards.
 const COLOR = {
-  brand: "#343f87",
+  brand: "#043C78",
   bgSoft: "#f5f6f8",
   surface: "#ffffff",
   text: "#20232b",
@@ -16,6 +16,11 @@ const COLOR = {
 export function truncate(text: string, max: number): string {
   const clean = text.trim();
   return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+}
+
+/** Strips characters outside Latin/ASCII/punctuation when Satori has no CJK font loaded. */
+export function ogSafeAscii(text: string): string {
+  return text.replace(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/g, "").replace(/\s{2,}/g, " ").trim();
 }
 
 type OgCardProps = {
@@ -49,21 +54,21 @@ export function renderOgCard({ kicker, title, subtitle, domain, logoSrc }: OgCar
           display: "flex",
           flexDirection: "column",
           flex: 1,
-          padding: "64px 72px",
+          padding: "56px 72px",
         }}
       >
-        {/* header: logo + kicker */}
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+        {/* header: horizontal lab lockup + section kicker */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24 }}>
           {logoSrc ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logoSrc} width={72} height={66} alt="" style={{ objectFit: "contain" }} />
+            <img src={logoSrc} width={330} height={64} alt="" style={{ objectFit: "contain" }} />
           ) : null}
           <div
             style={{
               display: "flex",
-              fontSize: 26,
+              fontSize: 22,
               fontWeight: 600,
-              letterSpacing: 4,
+              letterSpacing: 3,
               textTransform: "uppercase",
               color: COLOR.muted,
             }}
@@ -81,11 +86,11 @@ export function renderOgCard({ kicker, title, subtitle, domain, logoSrc }: OgCar
             justifyContent: "center",
           }}
         >
-          <div style={{ display: "flex", fontSize: 62, fontWeight: 700, lineHeight: 1.12 }}>
+          <div style={{ display: "flex", fontSize: 60, fontWeight: 700, lineHeight: 1.12 }}>
             {title}
           </div>
           {subtitle ? (
-            <div style={{ display: "flex", marginTop: 28, fontSize: 30, color: COLOR.muted }}>
+            <div style={{ display: "flex", marginTop: 24, fontSize: 28, lineHeight: 1.35, color: COLOR.muted }}>
               {subtitle}
             </div>
           ) : null}
@@ -99,11 +104,11 @@ export function renderOgCard({ kicker, title, subtitle, domain, logoSrc }: OgCar
             alignItems: "center",
             paddingTop: 24,
             borderTop: `2px solid ${COLOR.hairline}`,
-            fontSize: 24,
+            fontSize: 22,
             color: COLOR.muted,
           }}
         >
-          <div style={{ display: "flex" }}>AI4GC Lab · Zhejiang University</div>
+          <div style={{ display: "flex" }}>AI4GC Lab · School of Software Technology, ZJU</div>
           {domain ? <div style={{ display: "flex" }}>{domain}</div> : null}
         </div>
       </div>

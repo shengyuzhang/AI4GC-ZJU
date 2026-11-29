@@ -1,14 +1,22 @@
-# /recruit — research internships on PhD-led projects.
+# /recruit — lab recruiting overview, RedNote project announcements, and optional PhD-led project cards.
 # Individual projects live in content/recruit/projects/{project-id}.yaml.
 
 intro: >-
-  Each project below is designed and led by a PhD student at AI4GC Lab, who recruits interns for it
-  directly. Apply to the specific project you are interested in and mention its ID in the form.
+  We post specific research project internship openings from time to time on our
+  official RedNote (Xiaohongshu) channel. Check our RedNote page first for the
+  latest project calls; applications for Postdoctoral Researchers, Ph.D. / Master's
+  admissions, or general internships can also be submitted via the recruiting form.
 introZh: >-
-  以下每个项目都由 AI4GC 实验室的一位博士生策划和带领，并单独招募实习生。请申请你感兴趣的具体项目，并在表单中注明项目编号。
+  实验室会在小红书官方账号不定期发布具体课题的科研实习生招募信息，欢迎先前往小红书关注并查看最新课题；博士后、博士研究生、硕士研究生及常规科研实习申请也可通过统一招募表单提交。
+
+primaryChannel:
+  label: View project calls on RedNote
+  labelZh: 前往实验室小红书查看课题招募
+  href: "https://xhslink.com/m/3QAqOU4XQgx"
+  external: true
 
 apply:
-  label: Apply via recruiting form
+  label: Recruiting Form
   labelZh: 填写招募表单
   href: "https://qvy7u9wkv5m.feishu.cn/share/base/form/shrcnXkQimW9Jm43FjGeoMU8mgf"
   external: true

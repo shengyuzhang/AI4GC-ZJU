@@ -61,10 +61,16 @@ export function formatMemberStartDisplay(startDate: string): string {
 export function formatMemberStartMeta(
   startDate: string,
   groupLabel?: string,
+  endDate?: string,
 ): string {
   const date = formatMemberStartDisplay(startDate);
   if (!date) {
     return "";
+  }
+
+  const end = endDate ? formatMemberStartDisplay(endDate) : "";
+  if (end) {
+    return date === end ? date : `${date}–${end}`;
   }
 
   const label = groupLabel?.trim();
@@ -101,7 +107,7 @@ export function parseMemberStartDate(startDate: string): number {
   else {
     const isoMatch = trimmed.match(/\b(19|20)\d{2}-(\d{2})\b/);
     if (isoMatch) {
-      month = Number.parseInt(isoMatch[1], 10);
+      month = Number.parseInt(isoMatch[2], 10);
     } else {
       const monthMatch = lower.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/);
       if (monthMatch) month = MONTH_NAMES[monthMatch[1]] ?? 0;

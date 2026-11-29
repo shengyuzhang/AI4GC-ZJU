@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import LanguageToggle from "@/components/site/LanguageToggle";
 import { pick, useLang } from "@/lib/i18n/language-context";
 import { cn } from "@/lib/utils";
@@ -30,18 +30,47 @@ export default function Navbar({
   const pathname = usePathname();
   const { lang } = useLang();
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   const closeMenu = () => setOpen(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      if (navRef.current && event.target instanceof Node && !navRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+    const mq = window.matchMedia("(min-width: 921px)");
+    const onBreakpoint = () => {
+      if (mq.matches) setOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    mq.addEventListener("change", onBreakpoint);
+
     return () => {
-      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      mq.removeEventListener("change", onBreakpoint);
     };
   }, [open]);
 
   return (
-    <nav className="site-nav" aria-label="Main navigation">
+    <nav
+      ref={navRef}
+      className="site-nav"
+      aria-label={pick(lang, "Main navigation", "主导航")}
+    >
       <div className="site-container site-nav__inner">
         <div className="site-nav__brand">
           {schoolLogo ? (
@@ -50,7 +79,7 @@ export default function Navbar({
               className="site-nav__school-logo"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={schoolName}
+              aria-label={pick(lang, schoolName, "浙江大学")}
             >
               <Image
                 src={schoolLogo}
@@ -62,8 +91,16 @@ export default function Navbar({
               />
             </a>
           ) : null}
+          {schoolLogo ? <span className="site-nav__brand-divider" aria-hidden="true" /> : null}
           <Link href="/" className="site-nav__logo" onClick={closeMenu}>
-            <Image src={logo} alt={name} width={847} height={766} priority />
+            <Image
+              src={logo}
+              alt={name}
+              width={2472}
+              height={480}
+              className="site-nav__logo-lockup"
+              priority
+            />
           </Link>
         </div>
 
@@ -125,7 +162,7 @@ export default function Navbar({
                 </Link>
               );
             })}
-            <LanguageToggle className="site-nav__lang-toggle" />
+            <LanguageToggle className="site-nav__lang-toggle" onToggle={closeMenu} />
           </div>
         </div>
       </div>

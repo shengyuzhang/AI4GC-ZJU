@@ -18,6 +18,25 @@ type: highlights
 title: Research directions
 titleZh: 研究方向
 items:
+  - id: visual-and-multimodal-generation
+    label: Visual & Multimodal Generation (Image & Video)
+    labelZh: 视觉与多模态生成（图像与视频生成）
+    content: >-
+      Centered on generative computing, how do we make image, video, and 3D visual
+      generation both semantically faithful and fast enough for real-world use?
+      On controllable synthesis and editing, we build the reasoning-enriched
+      [UnicEdit-10M](/publications?focus=unicedit10mdatasetbenchmark2026) benchmark,
+      explore semantic correction for diffusion and autoregressive visual models
+      ([PPAD](/publications?focus=lv2025multimodalllmguidedsemanticcorrection),
+      [Gazer](/publications?focus=chen2026trainingfreesemanticcorrectionautoregressivevisualmodels)),
+      and synthesize expressive cross-modal 3D talking avatars
+      ([EcoFace](/publications?focus=ecofaceaudiovisualemotional2025),
+      [GaussianTalker](/publications?focus=gaussiantalkerspeakerspecifictalking2024)).
+      On acceleration, [CIAR](/publications?focus=ciarintervalbasedcollaborative2026)
+      decodes images collaboratively across intervals and
+      [NaviCache](/publications?focus=navicachetesttimeself2026) self-calibrates
+      cached video diffusion features at test time without retraining.
+    contentZh: 围绕生成计算核心目标，如何在不牺牲视觉质感与语义一致性的前提下，让图像、视频与 3D 视觉生成更快、更可控？在可控生成与跨模态合成方面，我们构建了包含推理标注的大规模图像编辑基准 [UnicEdit-10M](/publications?focus=unicedit10mdatasetbenchmark2026)，研究面向扩散模型与视觉自回归模型的免训练语义纠偏（[PPAD](/publications?focus=lv2025multimodalllmguidedsemanticcorrection)、[Gazer](/publications?focus=chen2026trainingfreesemanticcorrectionautoregressivevisualmodels)），并开展视听驱动的高保真 3D 数字人生成（[EcoFace](/publications?focus=ecofaceaudiovisualemotional2025)、[GaussianTalker](/publications?focus=gaussiantalkerspeakerspecifictalking2024)）；在生成加速方面，通过消除去噪冗余实现免重训推理加速——[CIAR](/publications?focus=ciarintervalbasedcollaborative2026) 划分跨区间协同解码加速图像生成，[NaviCache](/publications?focus=navicachetesttimeself2026) 则在推理时对视频扩散模型缓存特征执行自校准复用。
   - id: fine-tuning-small-mllms-agents
     label: Fine-tuning Small MLLMs / Agents
     labelZh: 微调小型多模态模型 / 智能体
@@ -35,20 +54,6 @@ items:
       ([AdaPO](/publications?focus=rollingstonegathersno2026)) and proposer–critic
       co-evolution ([Propose-then-Critic](/publications?focus=measuretwiceclickonce2026)).
     contentZh: 一个小型的多模态智能体如何在真实界面上保持稳健的推理、反思与操作能力？InfiGUI 系列致力于推动轻量级 GUI 智能体从被动响应迈向主动认知——[InfiGUIAgent](/publications?focus=infiguiagentmultimodalgeneralistgui2026) 内建推理与反思机制，构成通用 GUI 智能体基座；[InfiGUI-R1](/publications?focus=infiguir1advancingmultimodal2025) 借助强化学习习得逐步规划能力，并具备错误回溯与自我修正机制；[InfiGUI-G1](/publications?focus=infiguig1advancinggui2026) 则通过自适应探索策略，显著提升界面元素定位精度。在训练层面，我们探索小模型的持续优化与稳定性保障，提出自适应策略优化方法 [AdaPO](/publications?focus=rollingstonegathersno2026)，以及“先提议、后批判”的协同进化范式 [Propose-then-Critic](/publications?focus=measuretwiceclickonce2026)。
-  - id: efficient-text-to-image-video
-    label: Efficient Text-to-Image / Video
-    labelZh: 高效的图像 / 视频生成
-    content: >-
-      Visual generation is expensive — can we make it faster without visibly
-      trading away quality? We target the redundancy inside the generation process
-      rather than retraining the model:
-      [CIAR](/publications?focus=ciarintervalbasedcollaborative2026) decodes images
-      collaboratively across intervals, and
-      [NaviCache](/publications?focus=navicachetesttimeself2026) caches and
-      self-calibrates video features at test time. We pair this with the data side
-      of controllable editing through the reasoning-enriched
-      [UnicEdit-10M](/publications?focus=unicedit10mdatasetbenchmark2026) benchmark.
-    contentZh: 视觉生成任务对算力消耗巨大——能否在视觉质量几乎无感知损失的前提下实现显著加速？我们的核心思路是直击生成流程中的冗余计算，而非重新训练模型：[CIAR](/publications?focus=ciarintervalbasedcollaborative2026) 将图像划分为多个区间进行协同解码，[NaviCache](/publications?focus=navicachetesttimeself2026) 在推理阶段动态缓存视频特征并实施实时自校准。在数据层面，我们构建了带有推理标注的可控编辑基准数据集 [UnicEdit-10M](/publications?focus=unicedit10mdatasetbenchmark2026)。
   - id: mllm-kv-cache-optimization
     label: MLLM KV-cache Optimization
     labelZh: 多模态大模型 KV 缓存优化

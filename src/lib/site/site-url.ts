@@ -10,7 +10,7 @@ function normalize(url: string): string {
  * Single source of truth for the site's absolute base URL, used by metadata,
  * canonical links, the sitemap, and Open Graph tags.
  *
- * Resolution order: SITE_URL env → Vercel deployment URL → site.yaml `url` → localhost.
+ * Resolution order: SITE_URL env → site.yaml `url` → Vercel deployment URL → localhost.
  */
 export function getSiteUrl(): string {
   const fromEnv = process.env.SITE_URL?.trim();
@@ -18,14 +18,14 @@ export function getSiteUrl(): string {
     return normalize(fromEnv);
   }
 
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-  if (vercel?.trim()) {
-    return normalize(`https://${vercel.trim()}`);
-  }
-
   const fromConfig = loadSiteConfig().url;
   if (fromConfig?.trim()) {
     return normalize(fromConfig);
+  }
+
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  if (vercel?.trim()) {
+    return normalize(`https://${vercel.trim()}`);
   }
 
   return DEFAULT_DEV_URL;

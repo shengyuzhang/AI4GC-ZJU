@@ -1,12 +1,16 @@
 ---
 startDate: 2023
+endDate: 2025
+degree: M.S.
+degreeZh: 硕士毕业生
 name: "Zhonghua Jiang"
 photo: photo.jpg
 bio: >-
   Graduated Master student from AI4GC Lab, Zhejiang University.
   He worked on Efficient AI, Federated Learning, and 3D Digital Human, and is now pursuing a Ph.D. in Artificial Intelligence at the State Key Lab of CAD&CG, Zhejiang University.
+placement: Ph.D. Student, Zhejiang University
+placementZh: 浙江大学 博士在读
 tags:
-  - Now @ ZJU PhD Program
   - MLLM
   - Efficient AI
   - Federated Learning

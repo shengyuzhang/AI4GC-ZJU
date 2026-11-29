@@ -19,7 +19,7 @@ links:
 ---
 ## About Me
 
-Hi! I'm **Tianqi Liu (刘天琦)**, a first-year M.S. student at AI4GC Lab, Zhejiang University, advised by [Shengyu Zhang](https://person.zju.edu.cn/shengyuzhang).
+Hi! I'm **Tianqi Liu (刘天琦)**, an M.S. student at AI4GC Lab, Zhejiang University, advised by [Shengyu Zhang](/shengyu-zhang).
 
 My research focuses on **recommender systems** and **LLM agents** — in particular model customization, lightweight on-device deployment, and reinforcement-learning-based refinement. Recently I have grown interested in **personalized, user-centric LLM agents** and the challenge of proactive interaction in human–agent collaboration.
 

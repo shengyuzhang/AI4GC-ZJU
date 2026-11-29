@@ -4,12 +4,13 @@
 # brandMark: optional image on hero right (prefer /content-assets/...)
 
 # kickerZh / subtitleZh / labelZh: Chinese text shown when the site language is 中文.
-kicker: Zhejiang University
-kickerZh: 浙江大学
+kicker: School of Software Technology · Zhejiang University
+kickerZh: 浙江大学软件学院
 title: AI4GC Lab
-subtitle: We build efficient multimodal models and computer-use agents—and the systems work to run them outside the lab.
-subtitleZh: 实验室致力于打造高效的多模态模型和终端智能体
-brandMark: /content-assets/ai4gclab/AI4GC.png
+titleZh: AI4GC Lab · 生成计算实验室
+subtitle: Artificial Intelligence for Generative Computing — advancing visual and multimodal generation (image & video), multimodal agents, and efficient device–cloud computing.
+subtitleZh: 聚焦人工智能与生成计算，深耕图像与视频视觉生成、多模态智能体与高效端云协同计算。
+brandMark: /content-assets/ai4gclab/ai4gc-mark-qiushi.svg
 actions:
   - label: Publications
     labelZh: 论文
@@ -18,19 +19,25 @@ actions:
     labelZh: 团队
     href: /team
   - label: Recruiting Form
-    labelZh: 欢迎加入！
+    labelZh: 报名表单
     href: https://qvy7u9wkv5m.feishu.cn/share/base/form/shrcnXkQimW9Jm43FjGeoMU8mgf
     external: true
 channels:
   - label: X
+    labelZh: X
     desc: Shengyu Zhang
+    descZh: 张圣宇
     kind: link
     href: https://x.com/ShengyuZhangZJU
   - label: WeChat
+    labelZh: 微信公众号
     desc: AI4GC Lab
+    descZh: 生成计算实验室
     kind: qr
     qrImage: /content-assets/media/ai4gc_wechat.png
   - label: RedNote
+    labelZh: 小红书
     desc: AI4GC Lab
+    descZh: 生成计算实验室
     kind: link
     href: https://xhslink.com/m/3QAqOU4XQgx

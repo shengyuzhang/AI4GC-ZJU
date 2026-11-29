@@ -52,7 +52,8 @@ export function loadRecruitProjects(): RecruitProject[] {
         ...parsed,
         mentors: parsed.mentors.map((ref) => resolveMentor(ref, id)),
       };
-    });
+    })
+    .filter((project) => project.status !== "draft");
 
   return projects.sort((a, b) => {
     if (a.status !== b.status) {

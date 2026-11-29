@@ -2,6 +2,8 @@
 title: 'Measure Twice, Click Once: Co-evolving Proposer and Visual Critic for GUI Grounding'
 date: Jun 2026
 authorId: wenkai-wang-2025-22551237
+cover: copc-framework.png
+coverAlt: COPC proposer and visual critic framework
 links:
   - kind: paper
     href: https://arxiv.org/abs/2604.21268

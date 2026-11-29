@@ -1,21 +1,22 @@
 # site.yaml — global site identity, navigation, and display settings.
 
 name: AI4GC Lab
-tagline: Efficient and deployable multimodal AI at Zhejiang University.
+tagline: Artificial Intelligence for Generative Computing · School of Software Technology, Zhejiang University.
 # taglineZh / labelZh: Chinese strings shown when the site language toggle is set to 中文.
-taglineZh: 浙江大学 · 聚焦高效、可落地的多模态人工智能
-description: AI4GC Lab — efficient AI systems for multimodal generation, agents, and deployable model optimization.
+taglineZh: 生成计算实验室 · 浙江大学软件学院
+description: AI4GC Lab (Artificial Intelligence for Generative Computing) at the School of Software Technology, Zhejiang University — visual and multimodal generation, multimodal agents, and device–cloud collaborative systems.
 # Absolute production URL for canonical links, sitemap, and share previews.
 # Leave empty during development; set at launch (or override with the SITE_URL env var).
 url: "https://ai4gc.org"
 # Search-engine indexing switch. Keep false until launch; set true to allow indexing
 # (controls both robots.txt and per-page robots meta).
 indexable: true
-logo: /content-assets/ai4gclab/AI4GC.png
+logo: /content-assets/ai4gclab/ai4gc-lockup-qiushi.png
 schoolLogo: /content-assets/zju/zju.svg
 schoolName: Zhejiang University
 schoolHref: https://www.zju.edu.cn/english/
-favicon: /content-assets/site/favicon.jpeg
+favicon: /content-assets/site/favicon.svg
+appleTouchIcon: /content-assets/site/apple-touch-icon.png
 
 # PI scholarly profiles — shown on /publications and in the footer.
 # dblpPid is the DBLP author id used by scripts/sync-dblp.mjs (npm run pubs:sync).
@@ -51,9 +52,17 @@ nav:
     href: /recruit
 
 footer:
+  copyrightYear: "2026"
+  affiliation: School of Software Technology, Zhejiang University
+  affiliationZh: 浙江大学软件学院
+  address: Room 207, Zetong Building, Yuquan Campus, Zhejiang University, Hangzhou, China
+  addressZh: 浙江省杭州市浙江大学玉泉校区则通楼 207 室
+  email: sy_zhang@zju.edu.cn
   credit: Designed and Developed by Yurun Chen.
+  creditZh: 设计与开发：陈宇润
   externalLinks:
     - label: Shengyu Zhang
+      labelZh: 张圣宇主页
       href: https://person.zju.edu.cn/shengyuzhang
       external: true
     - label: Google Scholar
@@ -66,23 +75,35 @@ footer:
 pages:
   team:
     title: Team
+    titleZh: 研究团队
   news:
     title: News
+    titleZh: 最新动态
   blog:
     title: Blog
+    titleZh: 研究博客
   publications:
     title: Publications
+    titleZh: 发表论文
   projects:
     title: Projects
+    titleZh: 研究项目
   recruit:
     title: Join Us
+    titleZh: 加入我们
 
 team:
   openings: >-
-    If you work on efficient LLM, VLM, and GenAI and are interested in joining us,
-    please fill out the recruiting form. Incomplete inquiries are not replied.
+    We post specific PhD-led research project internship openings from time to time
+    on our official RedNote (Xiaohongshu) channel. We also welcome postdoctoral
+    researchers, Ph.D. and Master's students, and research interns working on
+    visual generation (image & video), multimodal agents, and device-cloud systems
+    to apply via the recruiting form.
+  openingsZh: >-
+    实验室会在小红书账号不定期发布具体课题的科研实习生招募；同时常年招收图像与视频视觉生成、多模态智能体与端云协同系统方向的博士后、博士研究生、硕士研究生及科研实习生，欢迎填写招募表单联系申请。
   openingsForm:
     label: Recruiting Form
+    labelZh: 填写招募表单
     href: "https://qvy7u9wkv5m.feishu.cn/share/base/form/shrcnXkQimW9Jm43FjGeoMU8mgf"
     external: true
   sponsors: null

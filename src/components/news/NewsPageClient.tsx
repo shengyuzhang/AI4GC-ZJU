@@ -5,13 +5,10 @@ import ContentSection from "@/components/layout/ContentSection";
 import NewsFeed from "@/components/site/NewsFeed";
 import SegmentedControl from "@/components/site/SegmentedControl";
 import { parseNewsDateKey } from "@/lib/content/date";
+import { pick, useLang } from "@/lib/i18n/language-context";
+import { localizeNews } from "@/lib/i18n/localize-home";
 import type { GitHubStarsMap } from "@/lib/github-stars";
 import type { NewsItem } from "@/types/lab";
-
-const sortOptions = [
-  { value: "newest" as const, label: "Newest first" },
-  { value: "oldest" as const, label: "Oldest first" },
-];
 
 type NewsPageClientProps = {
   newsItems: NewsItem[];
@@ -20,16 +17,24 @@ type NewsPageClientProps = {
 };
 
 export default function NewsPageClient({ newsItems, visibleCount, githubStars }: NewsPageClientProps) {
+  const { lang } = useLang();
   const [page, setPage] = useState(0);
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
 
+  const localizedItems = useMemo(() => localizeNews(newsItems, lang), [newsItems, lang]);
+
+  const sortOptions = [
+    { value: "newest" as const, label: pick(lang, "Newest first", "最新优先") },
+    { value: "oldest" as const, label: pick(lang, "Oldest first", "最早优先") },
+  ];
+
   const sortedItems = useMemo(() => {
-    return [...newsItems].sort((a, b) => {
+    return [...localizedItems].sort((a, b) => {
       return sortOrder === "newest"
         ? parseNewsDateKey(b.date) - parseNewsDateKey(a.date)
         : parseNewsDateKey(a.date) - parseNewsDateKey(b.date);
     });
-  }, [sortOrder, newsItems]);
+  }, [sortOrder, localizedItems]);
 
   const totalPages = Math.max(1, Math.ceil(sortedItems.length / visibleCount));
   const pageIndex = Math.min(page, totalPages - 1);
@@ -47,27 +52,46 @@ export default function NewsPageClient({ newsItems, visibleCount, githubStars }:
     setPage(0);
   }
 
+  function goToPage(nextPage: number) {
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   return (
     <main>
       <ContentSection className="section-page-body">
+        <header className="projects-page__head">
+          <h1 className="section-title-lg">{pick(lang, "News", "最新动态")}</h1>
+          <p className="projects-page__lead">
+            {pick(
+              lang,
+              "Announcements, paper acceptances, releases, and lab milestones from AI4GC Lab.",
+              "AI4GC 实验室近期论文录用、开源发布与重要研究进展。",
+            )}
+          </p>
+        </header>
+
         <div className="section-toolbar section-toolbar--controls">
           <SegmentedControl
             value={sortOrder}
             options={sortOptions}
             onChange={handleSortChange}
-            ariaLabel="Sort news by date"
+            ariaLabel={pick(lang, "Sort news by date", "按时间排序动态")}
           />
         </div>
         <NewsFeed items={items} githubStars={githubStars} compact />
         {totalPages > 1 ? (
-          <nav className="section-actions section-actions--pagination" aria-label="News pagination">
+          <nav
+            className="section-actions section-actions--pagination"
+            aria-label={pick(lang, "News pagination", "动态分页")}
+          >
             <button
               type="button"
               className="hero-button hero-button--secondary"
               disabled={!canGoPrevious}
-              onClick={() => setPage((current) => current - 1)}
+              onClick={() => goToPage(pageIndex - 1)}
             >
-              Previous
+              {pick(lang, "Previous", "上一页")}
             </button>
             <span className="section-actions__page">
               {pageIndex + 1} / {totalPages}
@@ -76,9 +100,9 @@ export default function NewsPageClient({ newsItems, visibleCount, githubStars }:
               type="button"
               className="hero-button hero-button--secondary"
               disabled={!canGoNext}
-              onClick={() => setPage((current) => current + 1)}
+              onClick={() => goToPage(pageIndex + 1)}
             >
-              Next
+              {pick(lang, "Next", "下一页")}
             </button>
           </nav>
         ) : null}

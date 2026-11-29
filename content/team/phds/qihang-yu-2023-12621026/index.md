@@ -1,5 +1,5 @@
 ---
-startDate: 2023
+startDate: 2026
 name: Qihang Yu
 photo: photo.png
 bio: >-
@@ -12,10 +12,10 @@ email: yuqihang@zju.edu.cn
 profile: true
 links:
   - label: Google Scholar
-    href: 'https://scholar.google.com/citations?user=dSw6jDwAAAAJ&hl'
+    href: 'https://scholar.google.com/citations?user=dSw6jDwAAAAJ'
   - label: LinkedIn
     href: 'https://www.linkedin.com/in/qihang-yu-5488b43a5/'
-  - label: Homepage
+  - label: GitHub
     href: 'https://github.com/Yu-Qi-hang'
 ---
 ## About Me
@@ -27,7 +27,7 @@ Feel free to reach out if you are interested in collaboration or related discuss
 
 ## Research Directions
 
-- **LLM Routing**  Designing adaptive routing strategies to efficiently allocate queries across heterogeneous large language models under constraints such as quality, cost, and latency.
+- **LLM Routing** — Designing adaptive routing strategies to efficiently allocate queries across heterogeneous large language models under constraints such as quality, cost, and latency.
 - **Agent Routing** — Extending routing mechanisms from single-model selection to multi-agent coordination, enabling dynamic assignment of tasks, tools, and workflows.
 - **RL for Routing** — Leveraging reinforcement learning to optimize routing policies and facilitate autonomous skill acquisition and evolution in agent systems.
 

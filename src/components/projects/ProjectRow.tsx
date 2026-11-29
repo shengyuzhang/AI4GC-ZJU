@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState, type ReactNode } from "react";
 import LinkChip from "@/components/site/LinkChip";
 import Tag from "@/components/site/Tag";
 import { formatStarCount, type GitHubStarsMap } from "@/lib/github-stars";
 import { getInitials } from "@/lib/initials";
-import { pick, useLang } from "@/lib/i18n/language-context";
+import { pick, useLang, type Lang } from "@/lib/i18n/language-context";
 import { localizedProjectTagLabel } from "@/lib/i18n/localize-home";
 import type { ProjectEnrichment } from "@/lib/projects/enrich";
 import { cn } from "@/lib/utils";
@@ -40,12 +42,49 @@ function languageColor(language: string): string {
   return LANGUAGE_COLORS[language] ?? "var(--color-brand)";
 }
 
-function formatMonthYear(iso: string): string | undefined {
+function formatMonthYear(iso: string, lang: Lang): string | undefined {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
     return undefined;
   }
+  if (lang === "zh") {
+    return `${date.getUTCFullYear()} 年 ${date.getUTCMonth() + 1} 月`;
+  }
   return date.toLocaleString("en-US", { month: "short", year: "numeric" });
+}
+
+function ProjectPrimaryAnchor({
+  href,
+  className,
+  ariaLabel,
+  children,
+}: {
+  href?: string;
+  className?: string;
+  ariaLabel?: string;
+  children: ReactNode;
+}) {
+  if (!href) {
+    return <>{children}</>;
+  }
+  if (/^https?:\/\//i.test(href)) {
+    return (
+      <a
+        href={href}
+        className={className}
+        aria-label={ariaLabel}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className} aria-label={ariaLabel}>
+      {children}
+    </Link>
+  );
 }
 
 export default function ProjectRow({ project, enrichment, githubStars }: ProjectRowProps) {
@@ -69,26 +108,32 @@ export default function ProjectRow({ project, enrichment, githubStars }: Project
   const desc = pick(lang, project.desc, project.descZh) || enrichment?.description;
   const period = pick(lang, project.period, project.periodZh);
   const tags = project.tags ?? [];
+  const primaryHref = project.links[0]?.href;
 
-  const imageSrc = imageFailed ? undefined : (project.image ?? enrichment?.ownerAvatar);
+  // Keep image sources local so production CSP (`img-src 'self'`) never blocks remote avatars.
+  const imageSrc = imageFailed ? undefined : project.image;
   const language = enrichment?.language;
   const stars = enrichment?.stars;
-  const updated = enrichment?.updatedAt ? formatMonthYear(enrichment.updatedAt) : undefined;
+  const updated = enrichment?.updatedAt ? formatMonthYear(enrichment.updatedAt, lang) : undefined;
   const hasStats = Boolean(language) || stars != null || Boolean(updated);
 
   return (
     <article className="project-row" id={project.id}>
-      <div className={cn("project-row__visual", !imageSrc && "project-row__visual--fallback")}>
+      <ProjectPrimaryAnchor
+        href={primaryHref}
+        className={cn("project-row__visual", !imageSrc && "project-row__visual--fallback")}
+        ariaLabel={primaryHref ? project.name : undefined}
+      >
         {imageSrc ? (
-          // eslint-disable-next-line @next/next/no-img-element -- source may be a remote GitHub avatar
-          <img
+          <Image
+            src={imageSrc}
+            alt={project.imageAlt ?? `${project.name} preview`}
+            width={440}
+            height={280}
             className={cn(
               "project-row__cover",
               project.imageFit === "contain" && "project-row__cover--contain",
             )}
-            src={imageSrc}
-            alt={project.imageAlt ?? `${project.name} preview`}
-            loading="lazy"
             onError={() => setImageFailed(true)}
           />
         ) : (
@@ -96,12 +141,16 @@ export default function ProjectRow({ project, enrichment, githubStars }: Project
             {getInitials(project.name)}
           </span>
         )}
-      </div>
+      </ProjectPrimaryAnchor>
 
       <div className="project-row__main">
         <header className="project-row__head">
           <div className="project-row__titles">
-            <h2 className="project-row__name">{project.name}</h2>
+            <h2 className="project-row__name">
+              <ProjectPrimaryAnchor href={primaryHref} className="site-link--title">
+                {project.name}
+              </ProjectPrimaryAnchor>
+            </h2>
             {period ? <p className="project-row__period">{period}</p> : null}
           </div>
           {hasStats ? (
@@ -126,7 +175,7 @@ export default function ProjectRow({ project, enrichment, githubStars }: Project
               ) : null}
               {updated ? (
                 <span className="project-row__stat project-row__stat--muted">
-                  {pick(lang, "Updated", "更新于")} {updated}
+                  {pick(lang, `Updated ${updated}`, `更新于 ${updated}`)}
                 </span>
               ) : null}
             </div>
